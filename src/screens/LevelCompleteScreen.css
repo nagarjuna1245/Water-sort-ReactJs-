@@ -1,0 +1,542 @@
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM 3D LEVEL COMPLETION SCREEN
+   - 100% clean vector 3D stars with zero bounding box artifacts
+   - Staggered bouncy drop-in star animations with sound/sparkles
+   - Compact, responsive 3D Next Level button
+   - Hardware-accelerated 60/120fps mobile performance
+   - Fluid responsiveness across all mobile viewports
+   ═══════════════════════════════════════════════════════════════ */
+
+.lcp-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 30%, #5EC8F2 0%, #29A8E2 45%, #0B4A78 100%);
+  padding: clamp(4px, 1.2vh, 12px);
+  z-index: 100;
+}
+
+/* ── 3D Board Frame (Strict 696:1024 Aspect Ratio, responsive on all devices) ── */
+.lcp-board-wrapper {
+  position: relative;
+  width: min(calc(100% - 12px), calc((100vh - 16px) * 0.6796875), 440px);
+  width: min(calc(100% - 12px), calc((100dvh - 16px) * 0.6796875), 440px);
+  aspect-ratio: 696 / 1024;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  border-radius: clamp(20px, 5.5vw, 32px);
+  box-shadow:
+    0 16px 44px rgba(4, 20, 42, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+  animation: lcpCardPop 0.45s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+  transform: translateZ(0);
+  will-change: transform;
+  overflow: hidden;
+}
+
+@keyframes lcpCardPop {
+  0% {
+    transform: scale(0.82) translateY(24px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ── Master 3D Parchment Background ── */
+.lcp-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATED 3D STARS WITH STAGGERED ENTRANCES
+   Pure vector geometry: zero square borders, zero compression haze
+   ═══════════════════════════════════════════════════════════════ */
+.lcp-stars-stage {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  right: 0;
+  height: 22%;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.lcp-star-slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Star 1: Left */
+.lcp-star-slot-1 {
+  left: 25.4%;
+  top: 63.9%;
+  width: 22.7%;
+  aspect-ratio: 1;
+}
+
+.lcp-star-slot-1.is-earned {
+  animation: lcpStarDropLeft 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.32s;
+}
+
+/* Star 2: Center (Grand Elevated Star) */
+.lcp-star-slot-2 {
+  left: 50.0%;
+  top: 56.8%;
+  width: 27%;
+  aspect-ratio: 1;
+}
+
+.lcp-star-slot-2.is-earned {
+  animation: lcpStarDropCenter 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.62s;
+}
+
+/* Star 3: Right */
+.lcp-star-slot-3 {
+  left: 74.3%;
+  top: 64.5%;
+  width: 22.4%;
+  aspect-ratio: 1;
+}
+
+.lcp-star-slot-3.is-earned {
+  animation: lcpStarDropRight 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.92s;
+}
+
+/* Unearned stars stay as subtle silhouette sockets */
+.lcp-star-slot.is-unearned {
+  opacity: 0.24;
+  filter: grayscale(1) contrast(0.85);
+}
+
+.lcp-star-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+/* Star 1 Keyframes (Left tilt) */
+@keyframes lcpStarDropLeft {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(-10deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -50%) scale(0.92) rotate(-4deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Star 2 Keyframes (Center grand drop) */
+@keyframes lcpStarDropCenter {
+  0% {
+    transform: translate(-50%, -50%) scale(0) translateY(-32px);
+    opacity: 0;
+  }
+  55% {
+    transform: translate(-50%, -50%) scale(1.4) translateY(4px);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(-50%, -50%) scale(0.93) translateY(-2px);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Star 3 Keyframes (Right tilt) */
+@keyframes lcpStarDropRight {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(45deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(10deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -50%) scale(0.92) rotate(4deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Golden star burst rings on landing */
+.lcp-star-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 230, 80, 0.9);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lcp-star-slot-1.is-earned .lcp-star-burst {
+  animation: lcpBurstRing 0.5s ease-out 0.48s both;
+}
+
+.lcp-star-slot-2.is-earned .lcp-star-burst {
+  animation: lcpBurstRing 0.6s ease-out 0.8s both;
+}
+
+.lcp-star-slot-3.is-earned .lcp-star-burst {
+  animation: lcpBurstRing 0.5s ease-out 1.08s both;
+}
+
+@keyframes lcpBurstRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.95;
+    border-color: rgba(255, 255, 120, 0.95);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+    border-color: rgba(255, 200, 30, 0);
+  }
+}
+
+/* Center star radiating sunbeams */
+.lcp-star-sunbeams {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 140%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 235, 100, 0.45) 0%, rgba(255, 215, 0, 0.15) 50%, transparent 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: lcpBeamPulse 2.4s ease-in-out infinite 0.9s;
+}
+
+@keyframes lcpBeamPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.4; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.75; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DYNAMIC STATS VALUES OVERLAYS
+   Animated count-up text with responsive scaling
+   ═══════════════════════════════════════════════════════════════ */
+.lcp-stat-overlay {
+  position: absolute;
+  top: 49.6%;
+  height: 4.8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFDF4;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 5;
+  animation: lcpStatFade 0.4s ease-out both 0.4s;
+}
+
+@keyframes lcpStatFade {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.lcp-stat-moves {
+  left: 17%;
+  width: 13.5%;
+}
+
+.lcp-stat-best {
+  left: 44.5%;
+  width: 13.5%;
+}
+
+.lcp-stat-reward {
+  left: 71.5%;
+  width: 16%;
+}
+
+.lcp-val-text {
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(17px, 4.6cqi, 23px);
+  font-weight: 900;
+  color: #451A03;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.lcp-reward-text {
+  color: #B45309;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPACT, BEAUTIFULLY-SIZED 3D NEXT LEVEL BUTTON
+   Sleek candy green pill matching Retry & Home proportion
+   ═══════════════════════════════════════════════════════════════ */
+.lcp-btn-next-3d {
+  position: absolute;
+  top: 72.0%;
+  left: 50%;
+  transform: translateX(-50%) !important;
+  /* The artwork paints a ghost "Next Level" pill underneath this button, so its
+     box has to match that pill exactly — a narrower or lower box leaves the
+     painted label and play triangle showing around the real button. */
+  width: 72.6%;
+  height: 9.0%;
+  border-radius: 9999px;
+  border: clamp(2px, 0.6cqi, 3px) solid #FFFFFF;
+  background: linear-gradient(180deg, #6BE734 0%, #30C716 48%, #1CA70A 100%);
+  box-shadow:
+    0 clamp(3px, 1cqi, 5px) 0 #126806,
+    0 clamp(6px, 2cqi, 14px) rgba(28, 167, 10, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 2cqi, 11px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  z-index: 10;
+  padding: 0 clamp(16px, 4cqi, 24px);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+  animation: lcpNextIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.72s;
+}
+
+@keyframes lcpNextIn {
+  0% {
+    transform: translateX(-50%) scale(0.7);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.lcp-btn-next-3d:active {
+  transform: translateX(-50%) scale(0.94) translateY(2px) !important;
+  box-shadow:
+    0 clamp(1px, 0.4cqi, 2px) 0 #126806,
+    0 4px 8px rgba(28, 167, 10, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  filter: brightness(0.94);
+}
+
+.lcp-next-play-icon {
+  width: clamp(16px, 4.4cqi, 22px);
+  height: clamp(16px, 4.4cqi, 22px);
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 2px rgba(10, 60, 5, 0.4));
+}
+
+.lcp-next-label {
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(16px, 4.4cqi, 22px);
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  text-shadow:
+    -1.5px -1.5px 0 #126806, 1.5px -1.5px 0 #126806,
+    -1.5px 1.5px 0 #126806, 1.5px 1.5px 0 #126806,
+    0 2px 4px rgba(10, 50, 5, 0.5);
+  white-space: nowrap;
+}
+
+/* Specular gloss highlight on Next button */
+.lcp-btn-gloss {
+  position: absolute;
+  top: 2px;
+  left: 12%;
+  right: 12%;
+  height: 40%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TACTILE INTERACTIVE BUTTON OVERLAYS (Close, Retry, Home)
+   ═══════════════════════════════════════════════════════════════ */
+.lcp-hit-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  z-index: 10;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+/* 1. Close Button (Top-Right Purple X) */
+.lcp-btn-close {
+  top: 5.4%;
+  right: 4.8%;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.lcp-btn-close:active {
+  transform: scale(0.90) !important;
+  filter: brightness(0.88);
+}
+
+/* 3. Retry Button (Purple Pill) */
+.lcp-btn-retry {
+  top: 84.4%;
+  left: 10.3%;
+  width: 38.6%;
+  height: 8.2%;
+  border-radius: 9999px;
+}
+
+.lcp-btn-retry:active {
+  transform: scale(0.94) translateY(2px) !important;
+  filter: brightness(0.88);
+}
+
+/* 4. Home Button (Cyan-Blue Pill) */
+.lcp-btn-home {
+  top: 84.4%;
+  left: 51.1%;
+  width: 38.6%;
+  height: 8.2%;
+  border-radius: 9999px;
+}
+
+.lcp-btn-home:active {
+  transform: scale(0.94) translateY(2px) !important;
+  filter: brightness(0.88);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CELEBRATION CONFETTI
+   Lightweight, GPU-composited falling celebration confetti
+   ═══════════════════════════════════════════════════════════════ */
+.lcp-confetti-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 7;
+}
+
+.lcp-confetti {
+  position: absolute;
+  top: -10px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cf-1 { left: 10%; background: #FFD700; animation: lcpConfettiFall 2.2s ease-in-out 0.4s both; }
+.cf-2 { left: 24%; background: #FF4081; animation: lcpConfettiFall 2.5s ease-in-out 0.6s both; }
+.cf-3 { left: 38%; background: #00E5FF; animation: lcpConfettiFall 2.1s ease-in-out 0.35s both; }
+.cf-4 { left: 52%; background: #76FF03; animation: lcpConfettiFall 2.4s ease-in-out 0.7s both; }
+.cf-5 { left: 66%; background: #FF9100; animation: lcpConfettiFall 2.3s ease-in-out 0.5s both; }
+.cf-6 { left: 78%; background: #D500F9; animation: lcpConfettiFall 2.6s ease-in-out 0.45s both; }
+.cf-7 { left: 88%; background: #FFEB3B; animation: lcpConfettiFall 2.2s ease-in-out 0.8s both; }
+.cf-8 { left: 95%; background: #00E676; animation: lcpConfettiFall 2.4s ease-in-out 0.65s both; }
+
+@keyframes lcpConfettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(400px) rotate(540deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* ── Ambient Sheen ── */
+.lcp-sheen-sweep {
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  animation: lcpSheen 6s infinite ease-in-out 1.2s;
+}
+
+@keyframes lcpSheen {
+  0% { transform: translateX(-150%) rotate(25deg); opacity: 0; }
+  20% { opacity: 1; }
+  40% { transform: translateX(350%) rotate(25deg); opacity: 0; }
+  100% { transform: translateX(350%) rotate(25deg); opacity: 0; }
+}
+
+/* ── Accessibility: Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .lcp-board-wrapper,
+  .lcp-star-slot-1.is-earned,
+  .lcp-star-slot-2.is-earned,
+  .lcp-star-slot-3.is-earned,
+  .lcp-btn-next-3d,
+  .lcp-confetti,
+  .lcp-sheen-sweep,
+  .lcp-star-burst,
+  .lcp-star-sunbeams {
+    animation: none !important;
+  }
+  .lcp-star-slot.is-earned {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}

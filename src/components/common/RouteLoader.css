@@ -1,0 +1,245 @@
+/* ===================================================
+   ROUTE LOADER — the wait state between tapping a
+   screen and that screen's chunk being ready.
+
+   Everything that moves here is transform or opacity,
+   so the animation stays on the compositor and costs a
+   low-end phone nothing while it is on screen.
+   =================================================== */
+
+.rtload {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  /* transparent: the themed page background of the device shell keeps showing,
+     so a chunk gap never reads as a blank white screen */
+  background: none;
+  font-family: 'Fredoka', 'Inter', sans-serif;
+  /* The delay is the anti-flash guard. A chunk that resolves inside ~130 ms
+     unmounts this before it ever becomes visible, so warm navigation shows no
+     loader at all instead of a blink. */
+  animation: rtload-reveal 180ms ease-out 130ms both;
+}
+
+@keyframes rtload-reveal {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.rtload-scene {
+  display: flex;
+  align-items: flex-end;
+  gap: 13px;
+  padding-bottom: 10px;
+}
+
+/* ── glass tube ─────────────────────────────── */
+.rtload-tube {
+  position: relative;
+  width: 32px;
+  height: 96px;
+  border-radius: 9px 9px 17px 17px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.1) 46%, rgba(255, 255, 255, 0.24) 100%),
+    linear-gradient(180deg, rgba(23, 84, 158, 0.22) 0%, rgba(9, 44, 92, 0.3) 100%);
+  box-shadow:
+    0 8px 16px rgba(9, 44, 92, 0.26),
+    inset 0 2px 6px rgba(255, 255, 255, 0.4),
+    inset 0 -5px 8px rgba(9, 44, 92, 0.28);
+  overflow: hidden;
+}
+
+/* the middle tube leads, so the trio reads as one pouring motion */
+.rtload-tube--b { height: 112px; }
+.rtload-tube--a .rtload-water { background: linear-gradient(180deg, #63B9FF 0%, #2C7BE0 60%, #1B5FC0 100%); }
+.rtload-tube--b .rtload-water { background: linear-gradient(180deg, #6BE3F5 0%, #12AECF 60%, #0B87A8 100%); }
+.rtload-tube--c .rtload-water { background: linear-gradient(180deg, #FF9ECB 0%, #EC4899 60%, #C72F7C 100%); }
+
+/* ── water ───────────────────────────────────── */
+.rtload-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  transform-origin: bottom center;
+  transform: scaleY(0.18);
+  border-radius: 0 0 15px 15px;
+  animation: rtload-fill 1.5s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
+}
+
+/* the meniscus — a lit top edge that rides with the fill */
+.rtload-water::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 4px;
+  border-radius: 50%/999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes rtload-fill {
+  0%   { transform: scaleY(0.14); }
+  45%  { transform: scaleY(0.86); }
+  62%  { transform: scaleY(0.86); }
+  100% { transform: scaleY(0.14); }
+}
+
+.rtload-tube--a .rtload-water { animation-delay: 0ms; }
+.rtload-tube--b .rtload-water { animation-delay: 150ms; }
+.rtload-tube--c .rtload-water { animation-delay: 300ms; }
+
+/* ── fixed specular highlight — static, so the glass costs nothing to redraw ── */
+.rtload-gloss {
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  width: 6px;
+  height: 54%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+
+/* ── bubbles ─────────────────────────────────── */
+.rtload-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rtload-bubbles i {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.3) 62%, rgba(255, 255, 255, 0.05) 100%);
+  opacity: 0;
+  animation: rtload-rise 1.5s ease-in infinite;
+}
+
+.rtload-bubbles i:nth-child(2) { animation-delay: 0.42s; left: 34%; width: 4px; height: 4px; margin-left: -2px; }
+.rtload-bubbles i:nth-child(3) { animation-delay: 0.86s; left: 66%; width: 5px; height: 5px; margin-left: -2.5px; }
+
+@keyframes rtload-rise {
+  0%   { transform: translateY(0) scale(0.7); opacity: 0; }
+  22%  { opacity: 0.9; }
+  100% { transform: translateY(-58px) scale(1); opacity: 0; }
+}
+
+/* ── label ───────────────────────────────────── */
+.rtload-label {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #172554;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.rtload-dots {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 2px;
+}
+
+.rtload-dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  animation: rtload-dot 1.2s ease-in-out infinite;
+}
+
+.rtload-dots i:nth-child(2) { animation-delay: 0.18s; }
+.rtload-dots i:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes rtload-dot {
+  0%, 70%, 100% { opacity: 0.25; transform: translateY(0); }
+  35%           { opacity: 1; transform: translateY(-3px); }
+}
+
+/* A phone already struggling with the puzzle gets one less thing to repaint. */
+html[data-perf="low"] .rtload-bubbles { display: none; }
+
+/* Very short viewports: the trio shrinks instead of pushing the label off. */
+@media (max-height: 480px) {
+  .rtload { gap: 12px; }
+  .rtload-tube { height: 70px; }
+  .rtload-tube--b { height: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rtload { animation: none; }
+  .rtload-water { animation-duration: 2.6s; }
+  .rtload-bubbles i,
+  .rtload-dots i { animation: none; opacity: 0.7; }
+}
+
+/* ===================================================
+   ROUTE CHUNK FAILURE — a dropped download or a
+   stale build leaves a screen unreachable. Say so in
+   the game's voice and offer the way out, instead of
+   sitting on an empty page.
+   =================================================== */
+.rtfail {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  font-family: 'Fredoka', 'Inter', sans-serif;
+}
+
+.rtfail-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #172554;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.rtfail-text {
+  font-size: 14px;
+  color: rgba(23, 37, 84, 0.72);
+}
+
+.rtfail-btn {
+  margin-top: 10px;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(180deg, #7A73FF 0%, var(--primary) 52%, var(--primary-pressed) 100%);
+  box-shadow: 0 6px 0 var(--primary-pressed), 0 12px 22px var(--btn-play-shadow);
+  cursor: pointer;
+}
+
+.rtfail-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--primary-pressed), 0 6px 12px var(--btn-play-shadow);
+}

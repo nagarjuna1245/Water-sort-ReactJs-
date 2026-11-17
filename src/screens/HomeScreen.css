@@ -1,0 +1,267 @@
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM 3D WATER SORT HOME SCREEN STYLING
+   Exact match to 3D master artwork with high-visibility HUD.
+   ═══════════════════════════════════════════════════════════════ */
+
+.home-3d-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  padding: 0;
+  z-index: 10;
+}
+
+/* ── 3D Scene Board Wrapper (Full-Height Extended) ── */
+.home-3d-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* ── Master 3D Artwork ── */
+.home-3d-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════
+   TOP HUD: COIN PILL (Crystal Clear 3D)
+   ═══════════════════════════════════════════════ */
+.h3d-coin-pill {
+  position: absolute;
+  top: 1.4%;
+  left: 3.2%;
+  width: 30%;
+  height: 6.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 0 3px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF2 45%, #FFEEC4 100%);
+  border: 2.8px solid #FFAB00;
+  border-radius: 9999px;
+  box-shadow:
+    0 3.5px 0 #C96800,
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1.5px 0 #FFFFFF;
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 10;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.h3d-coin-pill:active {
+  transform: scale(0.95) translateY(2px) !important;
+  filter: brightness(0.92);
+}
+
+.h3d-coin-num {
+  flex: 1;
+  text-align: center;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(15px, 4.2cqi, 21px);
+  font-weight: 900;
+  color: #172554;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 0 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   TOP HUD: HEARTS PILL (Crystal Clear 3D)
+   ═══════════════════════════════════════════════ */
+.h3d-hearts-pill {
+  position: absolute;
+  top: 1.6%;
+  left: 41.5%;
+  width: 17%;
+  height: 6.0%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 6px 0 4px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF2 45%, #FFEEC4 100%);
+  border: 2.8px solid #FFAB00;
+  border-radius: 9999px;
+  box-shadow:
+    0 3.5px 0 #C96800,
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1.5px 0 #FFFFFF;
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 10;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.h3d-hearts-pill:active {
+  transform: scale(0.95) translateY(2px) !important;
+  filter: brightness(0.92);
+}
+
+.h3d-hearts-num {
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(15px, 4.2cqi, 20px);
+  font-weight: 900;
+  color: #172554;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Notification dot on Daily Gift button */
+.h3d-gift-dot {
+  position: absolute;
+  top: 1.2%;
+  right: 18.2%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #EF4444;
+  border: 2px solid #FFFFFF;
+  z-index: 12;
+  pointer-events: none;
+  animation: h3dPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes h3dPulse {
+  0%   { transform: scale(1); opacity: 1; }
+  50%  { transform: scale(1.25); opacity: 0.85; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════════
+   INTERACTIVE TOUCH HIT-AREAS
+   ═══════════════════════════════════════════════ */
+.h3d-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  z-index: 20;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.h3d-btn:active {
+  transform: scale(0.96) translateY(2px) !important;
+  filter: brightness(0.85);
+}
+
+/* 1. Rewards Gift Box */
+.h3d-btn-rewards {
+  top: 1.2%;
+  right: 17.8%;
+  width: 12.0%;
+  height: 6.9%;
+  border-radius: 50%;
+}
+
+.h3d-btn-rewards:active {
+  transform: scale(0.90) !important;
+  filter: brightness(0.85);
+}
+
+/* 2. Settings Gear */
+.h3d-btn-settings {
+  top: 1.2%;
+  right: 3.6%;
+  width: 12.0%;
+  height: 6.9%;
+  border-radius: 50%;
+}
+
+.h3d-btn-settings:active {
+  transform: scale(0.90) !important;
+  filter: brightness(0.85);
+}
+
+/* 3. Main "Play" Button (Made smaller & tighter) */
+.h3d-btn-play {
+  top: 63.8%;
+  left: 26.0%;
+  width: 48.0%;
+  height: 7.0%;
+  border-radius: 9999px;
+}
+
+/* 4. "Shop" Button */
+.h3d-btn-shop {
+  top: 74.4%;
+  left: 16.0%;
+  width: 68.0%;
+  height: 7.4%;
+  border-radius: 9999px;
+}
+
+/* 5. "Continue" Button */
+.h3d-btn-continue {
+  top: 86.1%;
+  left: 7.5%;
+  width: 40.5%;
+  height: 7.2%;
+  border-radius: 9999px;
+}
+
+/* 6. "Instructions" Button */
+.h3d-btn-instructions {
+  top: 86.1%;
+  left: 52.0%;
+  width: 40.5%;
+  height: 7.2%;
+  border-radius: 9999px;
+}
+
+/* ── Ambient Floating Bubbles ── */
+.h3d-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.h3d-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  animation: h3dBubbleFloat linear infinite;
+}
+
+.h3d-bubble.b1 { width: 14px; height: 14px; left: 12%; bottom: -20px; animation-duration: 7s; animation-delay: 0s; }
+.h3d-bubble.b2 { width: 10px; height: 10px; left: 28%; bottom: -20px; animation-duration: 9s; animation-delay: 2s; }
+.h3d-bubble.b3 { width: 18px; height: 18px; right: 18%; bottom: -20px; animation-duration: 8s; animation-delay: 1s; }
+.h3d-bubble.b4 { width: 8px; height: 8px; right: 35%; bottom: -20px; animation-duration: 11s; animation-delay: 4s; }
+.h3d-bubble.b5 { width: 12px; height: 12px; left: 45%; bottom: -20px; animation-duration: 10s; animation-delay: 3s; }
+
+@keyframes h3dBubbleFloat {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-900px) translateX(20px); opacity: 0; }
+}

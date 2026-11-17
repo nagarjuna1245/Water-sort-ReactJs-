@@ -1,0 +1,495 @@
+/* ============================================================
+   INSTRUCTIONS SCREEN — 3D tropical glass guide
+   One proportional unit (--u) drives every size: the composition
+   is always exactly one screen, never a scrolling page.
+   Reference composition: 390 x 700 design px.
+   ============================================================ */
+
+.instr-screen {
+  container-type: size;
+  --u: clamp(2.4px, min(1cqi, 0.5cqh), 4.8px);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #5FC8EF 0%, #A8E6FA 38%, #2BBDE6 100%);
+  color: #123B62;
+  font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Painted lagoon backdrop: cover-cropped so nothing is letterboxed. */
+.instr-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+  pointer-events: none;
+}
+
+/* Depth veil over the painting so the glass cards keep their contrast */
+.instr-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(125% 78% at 50% 44%, rgba(6, 48, 74, 0) 46%, rgba(6, 48, 74, 0.24) 100%),
+    linear-gradient(180deg, rgba(8, 62, 92, 0.1) 0%, rgba(8, 62, 92, 0) 36%, rgba(8, 62, 92, 0.16) 100%);
+}
+
+.instr-scaler {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(8.4 * var(--u)) calc(3.6 * var(--u)) calc(7.6 * var(--u));
+}
+
+/* ── Header: blue 3D back disc + wooden plaque ─────────────── */
+.instr-header {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  height: calc(15 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.instr-back {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(13 * var(--u));
+  height: calc(13 * var(--u));
+  border-radius: 50%;
+  border: calc(1.15 * var(--u)) solid #FFFFFF;
+  background: radial-gradient(120% 120% at 32% 22%, #9EE8FF 0%, #2FA8EC 46%, #0B6FB4 100%);
+  box-shadow:
+    0 calc(1.1 * var(--u)) 0 #064C7E,
+    0 calc(2.4 * var(--u)) calc(4.4 * var(--u)) rgba(8, 56, 92, 0.42),
+    inset 0 -2px 5px rgba(3, 46, 78, 0.4);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+}
+.instr-back svg {
+  width: 62%;
+  height: 62%;
+  filter: drop-shadow(0 1.6px 0 rgba(3, 46, 78, 0.55));
+}
+.instr-back-gloss {
+  position: absolute;
+  inset: calc(0.8 * var(--u)) calc(1 * var(--u)) 54%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.instr-back:active {
+  box-shadow:
+    0 2px 0 #064C7E,
+    0 calc(1 * var(--u)) calc(2.2 * var(--u)) rgba(8, 56, 92, 0.36),
+    inset 0 -2px 5px rgba(3, 46, 78, 0.4);
+}
+
+.instr-plaque {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(52 * var(--u));
+  height: 100%;
+}
+.ins-leaf {
+  position: absolute;
+  width: calc(15 * var(--u));
+  height: calc(10.4 * var(--u));
+  top: calc(0.4 * var(--u));
+  filter: drop-shadow(0 calc(1 * var(--u)) calc(1.4 * var(--u)) rgba(6, 48, 74, 0.35));
+  pointer-events: none;
+}
+.ins-leaf.left { left: calc(-6.4 * var(--u)); transform: rotate(-16deg); }
+.ins-leaf.right {
+  right: calc(-6.4 * var(--u));
+  transform: scaleX(-1) rotate(-16deg);
+}
+
+.instr-plank {
+  position: relative;
+  width: calc(48 * var(--u));
+  padding: calc(2.5 * var(--u)) calc(2.6 * var(--u)) calc(2.9 * var(--u));
+  border-radius: calc(3.4 * var(--u));
+  border: calc(0.8 * var(--u)) solid #7A4419;
+  background:
+    linear-gradient(180deg, rgba(255, 226, 178, 0.5) 0%, rgba(255, 226, 178, 0) 36%),
+    repeating-linear-gradient(90deg, rgba(122, 68, 25, 0.22) 0 2px, transparent 2px 52px),
+    linear-gradient(180deg, #E7953A 0%, #D47B28 58%, #A95717 100%);
+  box-shadow:
+    0 calc(1.1 * var(--u)) 0 #6E3D14,
+    0 calc(2.6 * var(--u)) calc(4.6 * var(--u)) rgba(12, 44, 70, 0.4),
+    inset 0 2px 4px rgba(255, 236, 200, 0.6),
+    inset 0 -3px 4px rgba(70, 34, 8, 0.42);
+}
+.instr-plank::before {
+  content: '';
+  position: absolute;
+  inset: calc(0.9 * var(--u));
+  border-radius: calc(2.2 * var(--u));
+  border: 1px solid rgba(255, 232, 194, 0.42);
+  pointer-events: none;
+}
+.instr-plaque-title {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: calc(5.9 * var(--u));
+  line-height: 1.08;
+  letter-spacing: 0.4px;
+  text-align: center;
+  color: #FFF3D6;
+  text-shadow:
+    -1.4px -1.4px 0 #8F521E, 1.4px -1.4px 0 #8F521E,
+    -1.4px 1.4px 0 #8F521E, 1.4px 1.4px 0 #8F521E,
+    0 calc(0.7 * var(--u)) 0 #6E3D14, 0 calc(1.5 * var(--u)) calc(2.4 * var(--u)) rgba(0, 0, 0, 0.34);
+}
+
+/* ── Step cards ─────────────────────────────────────────────── */
+.instr-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.instr-card {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  width: calc(75.4 * var(--u));
+  height: calc(21.5 * var(--u));
+  padding: 0 calc(2.4 * var(--u)) 0 calc(9 * var(--u));
+  border-radius: calc(6.2 * var(--u));
+  border: calc(1.05 * var(--u)) solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(163deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(240, 252, 255, 0.86) 34%,
+    rgba(216, 245, 250, 0.8) 74%,
+    rgba(198, 236, 246, 0.82) 100%);
+  box-shadow:
+    0 calc(1.15 * var(--u)) 0 rgba(255, 255, 255, 0.5),
+    0 calc(1.5 * var(--u)) 0 rgba(122, 197, 226, 0.55),
+    0 calc(3.4 * var(--u)) calc(6.2 * var(--u)) rgba(9, 66, 102, 0.3),
+    inset 0 calc(1 * var(--u)) calc(1.6 * var(--u)) rgba(255, 255, 255, 0.95),
+    inset 0 calc(-1.4 * var(--u)) calc(2.4 * var(--u)) rgba(126, 208, 240, 0.5),
+    inset calc(-1.6 * var(--u)) 0 calc(2.6 * var(--u)) rgba(150, 215, 242, 0.34);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* upper-left glass reflection */
+.instr-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(146deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.22) 15%,
+    rgba(255, 255, 255, 0) 36%);
+  pointer-events: none;
+}
+/* slow specular sweep travelling across the glass */
+.instr-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(104deg,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 62%);
+  /* The sweep slides its own layer instead of animating background-position,
+     which re-painted five card-sized gradients every frame. */
+  will-change: transform, opacity;
+  animation: insShine 8s ease-in-out var(--enter, 0s) infinite;
+}
+
+/* ── Number badge, centred on the card's left border ───────── */
+.instr-badge {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: calc(6.6 * var(--u));
+  color: #FFFFFF;
+  border: calc(1.05 * var(--u)) solid #FFFFFF;
+  background: radial-gradient(118% 118% at 32% 20%, var(--tone-hi) 0%, var(--tone) 48%, var(--tone-lo) 100%);
+  text-shadow: 0 calc(0.55 * var(--u)) 0 rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 calc(1 * var(--u)) 0 var(--tone-lo),
+    0 calc(2.2 * var(--u)) calc(3.6 * var(--u)) rgba(12, 48, 84, 0.38),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.26);
+}
+.instr-badge::before {
+  content: '';
+  position: absolute;
+  inset: calc(0.7 * var(--u)) calc(0.7 * var(--u)) 52%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.tone-purple { --tone: #8B45F6; --tone-hi: #C3A0FF; --tone-lo: #4C16A8; }
+.tone-blue   { --tone: #159FE5; --tone-hi: #7ED4FF; --tone-lo: #0A67A8; }
+.tone-pink   { --tone: #EF398C; --tone-hi: #FF93C2; --tone-lo: #A8115A; }
+.tone-green  { --tone: #19C968; --tone-hi: #7BF0A6; --tone-lo: #0B7C3D; }
+.tone-amber  { --tone: #FF9F16; --tone-hi: #FFD66B; --tone-lo: #B45A05; }
+
+/* ── Art column: real game containers over a ripple ────────── */
+.instr-art {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(19 * var(--u));
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(-2.2 * var(--u));
+}
+.ins-tubes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.4 * var(--u));
+}
+.ins-tube { display: block; flex: 0 0 auto; }
+.ins-tube canvas { display: block; }
+/* The glass silhouette only fills ~66% of the 64 x 144 design space, so the
+   canvas is widened to give the reference's stout tumbler read. */
+.count-1 .ins-tube { width: calc(11 * var(--u)); height: calc(19.6 * var(--u)); }
+.count-2 .ins-tube { width: calc(8.6 * var(--u)); height: calc(15.4 * var(--u)); }
+
+.ins-pond {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.1 * var(--u));
+  transform: translateX(-50%);
+  width: calc(18.4 * var(--u));
+  height: calc(4.6 * var(--u));
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.72) 0%, rgba(146, 226, 250, 0.5) 46%, rgba(146, 226, 250, 0) 78%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+.ins-pond::after {
+  content: '';
+  position: absolute;
+  inset: calc(-0.6 * var(--u)) calc(-2.2 * var(--u));
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-top-color: transparent;
+  border-left-color: rgba(255, 255, 255, 0.12);
+  will-change: transform, opacity;
+  animation: insRipple 3.4s ease-in-out infinite;
+}
+
+.ins-arrow,
+.ins-check {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: calc(0.85 * var(--u)) solid #FFFFFF;
+  box-shadow:
+    0 calc(0.85 * var(--u)) 0 var(--disc-lo),
+    0 calc(1.8 * var(--u)) calc(3 * var(--u)) rgba(12, 48, 84, 0.36),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.26);
+}
+.ins-arrow::before,
+.ins-check::before {
+  content: '';
+  position: absolute;
+  inset: calc(0.5 * var(--u)) calc(0.6 * var(--u)) 52%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.ins-arrow svg,
+.ins-check svg {
+  width: 66%;
+  height: 66%;
+  filter: drop-shadow(0 1.4px 0 rgba(0, 0, 0, 0.38));
+}
+.ins-arrow {
+  left: 50%;
+  top: 44%;
+  /* centring lives in `translate` so the nudge can animate a plain transform */
+  translate: -50% -50%;
+  width: calc(7.8 * var(--u));
+  height: calc(7.8 * var(--u));
+  --disc-lo: #4C16A8;
+  background: radial-gradient(120% 120% at 32% 22%, #C3A0FF 0%, #8B45F6 48%, #5B21C6 100%);
+  will-change: transform;
+  animation: insNudge 2.2s ease-in-out infinite;
+}
+.ins-check {
+  right: calc(-1.2 * var(--u));
+  top: calc(1.4 * var(--u));
+  width: calc(9.4 * var(--u));
+  height: calc(9.4 * var(--u));
+  --disc-lo: #0B7C3D;
+  background: radial-gradient(120% 120% at 32% 22%, #7BF0A6 0%, #19C968 48%, #0E9C52 100%);
+}
+
+.ins-sparkle {
+  position: absolute;
+  z-index: 2;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 calc(1 * var(--u)) rgba(255, 245, 200, 0.8));
+  will-change: transform, opacity;
+  animation: insTwinkle 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.ins-sparkle.frost { filter: drop-shadow(0 0 calc(1 * var(--u)) rgba(190, 245, 255, 0.9)); }
+
+/* ── Copy column ────────────────────────────────────────────── */
+.instr-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: calc(2.4 * var(--u));
+}
+.instr-title {
+  margin: 0 0 calc(0.55 * var(--u));
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: calc(4.7 * var(--u));
+  line-height: 1.12;
+  letter-spacing: -0.1px;
+  color: #0B2F52;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95),
+    0 calc(0.35 * var(--u)) calc(0.8 * var(--u)) rgba(255, 255, 255, 0.7);
+}
+.instr-desc {
+  margin: 0;
+  font-weight: 600;
+  font-size: calc(3.6 * var(--u));
+  line-height: 1.3;
+  color: #17608F;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ── Got it! ────────────────────────────────────────────────── */
+.instr-cta-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 2;
+  padding-top: calc(2.6 * var(--u));
+}
+.instr-cta {
+  position: relative;
+  width: calc(52 * var(--u));
+  height: calc(14.4 * var(--u));
+  border-radius: calc(7.2 * var(--u));
+  border: calc(1.2 * var(--u)) solid #FFFFFF;
+  background: linear-gradient(180deg, #6BF3A0 0%, #2AD874 46%, #12A855 100%);
+  color: #FFFFFF;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: calc(5.7 * var(--u));
+  letter-spacing: 0.5px;
+  text-shadow: 0 calc(0.6 * var(--u)) 0 rgba(7, 88, 42, 0.55);
+  box-shadow:
+    0 calc(1.4 * var(--u)) 0 #0A7238,
+    0 calc(3 * var(--u)) calc(5.4 * var(--u)) rgba(9, 76, 46, 0.42),
+    inset 0 -3px 7px rgba(4, 66, 32, 0.4);
+  cursor: pointer;
+}
+.instr-cta-gloss {
+  position: absolute;
+  inset: calc(1 * var(--u)) calc(3.2 * var(--u)) 56%;
+  border-radius: calc(6 * var(--u));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.instr-cta:active {
+  box-shadow:
+    0 2px 0 #0A7238,
+    0 calc(1 * var(--u)) calc(2.4 * var(--u)) rgba(9, 76, 46, 0.36),
+    inset 0 -3px 7px rgba(4, 66, 32, 0.4);
+}
+
+/* ── Keyframes ──────────────────────────────────────────────── */
+@keyframes insFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes insCardIn {
+  from { opacity: 0; transform: translateY(calc(3 * var(--u))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes insBadgeIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes insShine {
+  0%, 62% { transform: translateX(-55%); opacity: 0; }
+  70% { opacity: 1; }
+  92%, 100% { transform: translateX(55%); opacity: 0; }
+}
+@keyframes insRipple {
+  0%, 100% { transform: scale(0.9); opacity: 0.25; }
+  50% { transform: scale(1.08); opacity: 0.65; }
+}
+@keyframes insNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+@keyframes insTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.72) rotate(-8deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instr-screen,
+  .instr-card,
+  .instr-badge,
+  .instr-cta-wrap { animation-duration: 0.01s; animation-delay: 0s; }
+  .instr-card { opacity: 1; transform: none; }
+  .instr-card::after,
+  .ins-pond::after,
+  .ins-arrow,
+  .ins-sparkle { animation: none; }
+}

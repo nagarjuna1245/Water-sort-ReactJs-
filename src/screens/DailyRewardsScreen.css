@@ -1,0 +1,334 @@
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM 3D DAILY REWARDS SCREEN STYLING
+   Exact match to 3D master artwork with zero-lag mobile execution.
+   ═══════════════════════════════════════════════════════════════ */
+
+.dr3d-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 30%, #3B126E 0%, #200845 55%, #0F0324 100%);
+  padding: clamp(4px, 1.2vh, 10px);
+  z-index: 10;
+}
+
+/* ── 3D Scene Board Wrapper (Preserves 582:1024 Ratio) ── */
+.dr3d-board {
+  position: relative;
+  width: min(100%, calc((100vh - 16px) * 0.568359375), 440px);
+  width: min(100%, calc((100dvh - 16px) * 0.568359375), 440px);
+  aspect-ratio: 582 / 1024;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  border-radius: clamp(18px, 4.5vw, 28px);
+  overflow: hidden;
+  box-shadow:
+    0 16px 44px rgba(4, 10, 30, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateZ(0);
+  will-change: transform;
+  /* The overlays' font sizes are written in cqi so they track the artwork, not
+     the viewport: on a phone the two are the same, but in a wide window the
+     board is much narrower than the viewport and the text would overflow it. */
+  container-type: size;
+}
+
+/* ── Master 3D Artwork ── */
+.dr3d-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+
+/* On a 19.5:9 phone the ratio-locked board fills only ~75% of the height and
+   the artwork floats in a purple field, so in portrait it takes the whole
+   viewport and stretches to it (the same call Level Select makes). */
+@media (orientation: portrait) {
+  .dr3d-root {
+    padding: 0;
+  }
+
+  .dr3d-board {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .dr3d-bg {
+    object-fit: fill;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   TOP HUD: COIN PILL (Crystal Clear 3D)
+   ═══════════════════════════════════════════════ */
+.dr3d-coin-pill {
+  position: absolute;
+  top: 1.4%;
+  right: 3.8%;
+  width: 31%;
+  height: 6.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 0 3px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF2 45%, #FFEEC4 100%);
+  border: 2.8px solid #FFAB00;
+  border-radius: 9999px;
+  box-shadow:
+    0 3.5px 0 #C96800,
+    0 6px 14px rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 0 #FFFFFF;
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 10;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.dr3d-coin-pill:active {
+  transform: scale(0.95) translateY(2px) !important;
+  filter: brightness(0.92);
+}
+
+.dr3d-coin-num {
+  flex: 1;
+  text-align: center;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(15px, 4.2cqi, 21px);
+  font-weight: 900;
+  color: #172554;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 0 2px;
+}
+
+/* ── Dynamic Day & Streak Overlays ──
+   The artwork prints its own static "Day 2" and "1 Day" into these pills, so
+   each overlay is a colour-matched patch of the pill's purple with the live
+   value on top. Without the patch the two numbers print over each other.
+   Boxes and font sizes are measured off the painted glyphs: "Day 2" occupies
+   x 24-40% / y 40.4-43.5%, the gold "1 Day" x 70-86.5% / y 80.4-83.5%. */
+.dr3d-day-banner {
+  position: absolute;
+  top: 39.9%;
+  left: 23.3%;
+  width: 18.2%;
+  height: 4.4%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.3em;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(15px, 6.3cqi, 27px);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dr3d-day-banner::before,
+.dr3d-streak-val::before {
+  content: '';
+  position: absolute;
+  inset: -0.12em -0.45em;
+  border-radius: 0.45em;
+  filter: blur(0.1em);
+  z-index: -1;
+}
+
+.dr3d-day-banner::before {
+  background: linear-gradient(90deg, #320895 0%, #4c1aa0 55%, #5420a8 100%);
+}
+
+.dr3d-day-word {
+  color: #ffffff;
+  text-shadow: 0 2px 3px rgba(18, 0, 55, 0.6);
+}
+
+.dr3d-day-num {
+  color: #ffd24a;
+  text-shadow: 0 2px 3px rgba(58, 20, 0, 0.55);
+}
+
+.dr3d-streak-val {
+  position: absolute;
+  top: 80.1%;
+  left: 69%;
+  width: 19.5%;
+  height: 3.6%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(14px, 6.1cqi, 26px);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffd24a;
+  text-shadow: 0 2px 3px rgba(58, 20, 0, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dr3d-streak-val::before {
+  /* Only as tall as the painted gold value: the "Current Streak" caption sits
+     directly above it in the same pill and must not be blurred away. */
+  inset: -0.05em -0.45em;
+  background: linear-gradient(90deg, #400a96 0%, #55149c 50%, #450c96 100%);
+}
+
+/* ═══════════════════════════════════════════════
+   INTERACTIVE TOUCH HIT-AREAS
+   ═══════════════════════════════════════════════ */
+.dr3d-hit-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  z-index: 10;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+/* 1. Back Button (Top-Left Circular Button) */
+.dr3d-btn-back {
+  top: 1.4%;
+  left: 3.8%;
+  width: 11.6%;
+  /* 11.6% of the art's width expressed in art-height units (x 582/1024), so the
+     box stays on the painted button when the artwork is stretched. */
+  height: 6.6%;
+  border-radius: 50%;
+}
+
+.dr3d-btn-back:active {
+  transform: scale(0.90) !important;
+  filter: brightness(0.88);
+}
+
+/* 2. Close Button (Right 'X' Button) */
+.dr3d-btn-close {
+  top: 34.6%;
+  right: 3.2%;
+  width: 10.8%;
+  height: 6.1%;
+  border-radius: 50%;
+}
+
+.dr3d-btn-close:active {
+  transform: scale(0.90) !important;
+  filter: brightness(0.88);
+}
+
+/* 3. Today's Card Hit-Area */
+.dr3d-btn-today-card {
+  top: 46.8%;
+  left: 29.5%;
+  width: 21.5%;
+  height: 15.6%;
+  border-radius: 18px;
+}
+
+.dr3d-btn-today-card:active {
+  transform: scale(0.96) !important;
+}
+
+/* 4. Bottom Main Action Button.
+   Matches the painted pill's own outline (scanline-measured: x 21.5-78.5%,
+   y 86.5-94.5%) so its "Claimed Today!" text and rim never show behind the
+   ready-state button, while the artwork's glow ring stays outside it. */
+.dr3d-btn-claim {
+  top: 86.3%;
+  left: 21.2%;
+  width: 57.6%;
+  height: 8.3%;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dr3d-btn-claim:active {
+  transform: scale(0.96) translateY(2px) !important;
+  filter: brightness(0.88);
+}
+
+/* Pulsing "Claim Reward!" state if reward is ready */
+.dr3d-btn-claim.is-ready {
+  background: linear-gradient(180deg, #FACC15 0%, #EAB308 50%, #CA8A04 100%);
+  border: 3.5px solid #FEF08A;
+  box-shadow:
+    0 5px 0 #854D0E,
+    0 8px 18px rgba(0, 0, 0, 0.4),
+    inset 0 2px 1px rgba(255, 255, 255, 0.8);
+  animation: drClaimPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes drClaimPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.dr3d-claim-active-label {
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(15px, 5.6cqi, 24px);
+  font-weight: 700;
+  color: #422006;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ── Sparkle Burst Effect ── */
+.dr3d-sparkle-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dr-spark {
+  position: absolute;
+  font-size: 32px;
+  animation: drSparkleAnim 1.2s ease-out forwards;
+}
+
+.dr-spark.s1 { top: 48%; left: 35%; animation-delay: 0s; }
+.dr-spark.s2 { top: 45%; left: 50%; animation-delay: 0.15s; }
+.dr-spark.s3 { top: 52%; left: 62%; animation-delay: 0.25s; }
+
+@keyframes drSparkleAnim {
+  0%   { transform: scale(0.2) translateY(0); opacity: 0; }
+  40%  { transform: scale(1.4) translateY(-20px); opacity: 1; }
+  100% { transform: scale(0.8) translateY(-50px); opacity: 0; }
+}

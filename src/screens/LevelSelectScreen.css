@@ -1,0 +1,507 @@
+/* ===================================================
+   LEVEL SELECT — PAINTED LAGOON MAP
+   The artwork carries the scene, the "Levels" plaque,
+   the "Infinite levels await!" ribbon and the bottom
+   island sign. The DOM only adds the live HUD, which is
+   anchored onto the chrome the painting already shows,
+   and the scrolling bottle grid, which sits in the water
+   between the plaque and the island.
+
+   --s is one artwork pixel at the rendered size, so every
+   anchor below is a measurement taken off the painting
+   (768 × 1376) rather than a guess.
+   =================================================== */
+
+.lscreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  font-family: 'Fredoka', 'Inter', sans-serif;
+  background: #29BCE6;
+  /* Every size on this screen is a measurement off the painting, so Chrome's
+     Android automatic font scaling must not inflate the live numbers out of the
+     chrome they are fitted into. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.lsstage {
+  /* The painting is 768 × 1376 and every anchor below is a measurement off it.
+     --sx / --sy are one artwork pixel across and down; --s is the smaller of the
+     two, for anything that has to stay round.
+
+     The painting is stretched to the stage rather than cover-cropped: a tall
+     phone crops 17% of the scene's WIDTH away, and because the "Levels" plaque
+     sits at 51.7% of the artwork, that crop pushed the title off-centre and made
+     it graze the right edge. Fitted instead of cropped, the plaque stays centred
+     and whole at any aspect ratio and only the open water between the plaque and
+     the island absorbs the stretch.
+
+     Both start on viewport units purely as the fallback for engines with no
+     container query units — old Android WebViews — and are rebased below.
+     Viewport units are the wrong basis everywhere else: Android's URL bar
+     collapsing re-resolves 100vh mid-scroll. */
+  --sx: calc(100vw / 768);
+  --sy: calc(100vh / 1376);
+  --s: min(var(--sx), var(--sy));
+  --u: min(0.20833vw, 0.2vh);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@supports (width: 1cqi) {
+  .lsstage {
+    --sx: calc(100cqi / 768);
+    --sy: calc(100cqh / 1376);
+    --u: min(0.20833cqi, 0.2cqh);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   BACKGROUND ENVIRONMENT
+   The whole painting is always shown: it fills the stage on both axes, so the
+   HUD chrome it carries along its edges stays where the anchors below expect
+   it on a 16:9 budget phone and a 21:9 flagship alike.
+   ───────────────────────────────────────────── */
+.lsbg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ─────────────────────────────────────────────
+   TOP HUD — the coin capsule is painted, so the live
+   layer is just the number and the button hit areas.
+   ───────────────────────────────────────────── */
+.lshud {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  /* viewport-fit=cover lets a notch or punch-hole sit straight on the painted
+     chrome. The artwork stays where it is; only the live controls step clear of
+     the cutout, and on a normal browser tab these insets are zero. */
+  margin-top: env(safe-area-inset-top, 0px);
+  margin-left: env(safe-area-inset-left, 0px);
+  margin-right: env(safe-area-inset-right, 0px);
+}
+
+.lshud > * { pointer-events: auto; }
+
+/* The painting already draws the whole coin capsule — wooden pill, star
+   coin, green plus — so the DOM only lays the live number over the painted
+   "700" and turns the painted plus into a button. */
+.lscoin-count {
+  position: absolute;
+  left: calc(140 * var(--sx));
+  top: calc(56 * var(--sy));
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(64 * var(--sx));
+  height: calc(36 * var(--sy));
+  padding: 0 calc(4 * var(--sx));
+  border-radius: calc(8 * var(--sx));
+  background: linear-gradient(180deg, #82401A 0%, #793808 52%, #72330A 100%);
+  font-size: calc(26 * var(--sy));
+  font-weight: 700;
+  line-height: 1;
+  color: #FFFBEE;
+  text-shadow: 0 calc(2 * var(--sy)) 0 rgba(70, 32, 6, 0.5);
+  white-space: nowrap;
+}
+
+.lscoin-plus {
+  position: absolute;
+  left: calc(192 * var(--sx));
+  top: calc(16 * var(--sy));
+  width: calc(62 * var(--sx));
+  height: calc(76 * var(--sy));
+  padding: 0;
+  border: 0;
+  border-radius: calc(30 * var(--s));
+  background: transparent;
+  cursor: pointer;
+}
+
+.lscoin-plus:active { background: rgba(24, 44, 20, 0.18); }
+
+.lscircle-btn {
+  position: absolute;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 34% 26%, #8FD0FF 0%, #2E86E8 46%, #1553AE 100%);
+  border: calc(3 * var(--s)) solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 calc(5 * var(--s)) calc(14 * var(--s)) rgba(12, 58, 110, 0.45),
+    inset 0 calc(2 * var(--s)) 0 rgba(255,255,255,0.5),
+    inset 0 calc(-4 * var(--s)) calc(8 * var(--s)) rgba(8, 44, 96, 0.5);
+}
+
+/* The global press-effect base in index.css pins these to `position: relative`,
+   so the art anchors need the extra specificity of the stage scope. */
+.lsstage .lscircle-btn,
+.lsstage .lscoin-plus { position: absolute; }
+
+.lscircle-btn svg {
+  width: calc(46 * var(--s));
+  height: calc(46 * var(--s));
+}
+
+/* The discs shrink with the painting, so on a 320-wide phone the back and gear
+   buttons land under Android's comfortable-touch size. Only the hit area grows
+   to 44px — the painted disc stays exactly where the artwork puts it. */
+.lscircle-btn::before,
+.lscoin-plus::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  translate: -50% -50%;
+}
+
+/* gear — anchored to the top-right corner, clear of the painted coin pill. */
+.lssettings-btn {
+  right: calc(24 * var(--sx));
+  top: calc(13 * var(--sy));
+  width: calc(84 * var(--sx));
+  height: calc(84 * var(--sy));
+}
+
+/* back — on the left edge, directly under the coin pill */
+.lsback-btn {
+  left: calc(20 * var(--sx));
+  top: calc(106 * var(--sy));
+  width: calc(80 * var(--sx));
+  height: calc(80 * var(--sy));
+}
+
+.lssettings-btn svg { width: calc(48 * var(--s)); height: calc(48 * var(--s)); }
+.lsback-btn svg { width: calc(50 * var(--s)); height: calc(50 * var(--s)); }
+
+/* ─────────────────────────────────────────────
+   MAIN COLUMN — the open water between the painted
+   plaque (ends at y 330) and the island (starts at y 1145)
+   ───────────────────────────────────────────── */
+.lsmain {
+  /* Fitted art makes these exact: the plaque always ends 24% down the screen and
+     the island always starts 16.8% from the bottom, so the water band the grid
+     lives in is the same share of the viewport on every device. */
+  --padtop: calc(330 * var(--sy));
+  --padbot: calc(231 * var(--sy));
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--padtop);
+  padding-bottom: calc(var(--padbot) + env(safe-area-inset-bottom, 0px));
+}
+
+/* ─────────────────────────────────────────────
+   LEVEL GRID — 5 columns × 4 rows
+   ───────────────────────────────────────────── */
+.lsgrid-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: min(calc(388 * var(--u)), 94cqi);
+  margin-top: calc(20 * var(--u));
+}
+
+.lsgrid {
+  /* A row is a quarter of the water, but never so short that a bottle has to be
+     crushed to fit — on a shallow viewport (landscape, split-screen) the grid
+     shows fewer rows and scrolls instead of shrinking every node into a stub. */
+  --rowMin: calc(110 * var(--u));
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-auto-rows: max(25%, var(--rowMin));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  width: 100%;
+  height: 100%;
+  /* Tells the browser it can skip layout and paint for offscreen rows. */
+  contain: strict;
+}
+
+.lsgrid::-webkit-scrollbar {
+  display: none;
+}
+
+/* fade hint that the endless grid continues below */
+.lsgrid-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(26 * var(--u));
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(37, 182, 242, 0), rgba(23, 163, 218, 0.38));
+}
+
+/* ── the symbol that stands for the next page of levels being fetched ── */
+.lsloader {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16 * var(--u));
+  translate: -50% 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  padding: calc(8 * var(--u)) calc(15 * var(--u)) calc(8 * var(--u)) calc(11 * var(--u));
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #2E86E8 0%, #1553AE 100%);
+  border: calc(2.5 * var(--u)) solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 calc(4 * var(--u)) 0 rgba(8, 44, 96, 0.55),
+    inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.45);
+  animation: lsloader-in 180ms ease-out;
+}
+
+.lsloader-ring {
+  width: calc(19 * var(--u));
+  height: calc(19 * var(--u));
+  border-radius: 50%;
+  border: calc(3.6 * var(--u)) solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+  animation: lsloader-spin 0.7s linear infinite;
+}
+
+.lsloader-text {
+  font-family: 'Fredoka', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: max(11px, calc(14 * var(--u)));
+  line-height: 1;
+  letter-spacing: calc(0.3 * var(--u));
+  color: #F2FBFF;
+  text-shadow: 0 calc(1.5 * var(--u)) 0 rgba(8, 44, 96, 0.5);
+  white-space: nowrap;
+}
+
+@keyframes lsloader-spin { to { transform: rotate(360deg); } }
+
+@keyframes lsloader-in {
+  from { opacity: 0; translate: -50% calc(8 * var(--u)); }
+  to   { opacity: 1; translate: -50% 0; }
+}
+
+.lslevel-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* The endless grid keeps every page the player has scrolled through, so
+     rows outside the scroller are skipped until they come back into view. */
+  content-visibility: auto;
+  contain: layout style;
+  /* Depth state: locked nodes sit back into the water, the frontier node
+     sits forward on top of it. */
+  --sc: 1;
+  --dy: 0%;
+  --shsc: 1;
+  transition: transform 150ms cubic-bezier(0.2, 0.9, 0.3, 1.35);
+}
+
+.lslevel-cell--locked { --sc: 0.9; --dy: 3%; --shsc: 0.84; cursor: default; opacity: 0.92; }
+.lslevel-cell--current { --sc: 1.06; --dy: -2%; --shsc: 1.08; }
+
+/* Press: the node travels down towards its own shadow. */
+.lslevel-cell:active { transform: translateY(3px) scale(0.955); transition-duration: 70ms; }
+
+/* GPU layer promotion for press transform so the browser composites it without rasterising. */
+.lslevel-cell {
+  will-change: transform;
+}
+
+/* Painted contact shadow — a radial gradient, never a blur filter, because a
+   blurred shadow re-rasterises on every frame of the scroll. */
+.lslevel-cell::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: 60%;
+  height: 10%;
+  pointer-events: none;
+  transform: translateX(-50%) scale(var(--shsc));
+  background: radial-gradient(closest-side, rgba(6, 44, 78, 0.4) 0%, rgba(6, 44, 78, 0.2) 52%, rgba(6, 44, 78, 0) 74%);
+  transition: transform 150ms ease-out, opacity 150ms ease-out;
+}
+
+.lslevel-cell:active::after {
+  transform: translateX(-50%) scale(calc(var(--shsc) * 0.8));
+  opacity: 0.6;
+}
+
+/* Holds the gradients every node shares, so they are built once per screen
+   instead of once per cell. Zero size keeps it out of the layout. */
+.lsdef-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lsbottle-svg {
+  display: block;
+  height: min(calc(102 * var(--u)), 93%);
+  width: auto;
+  max-width: 96%;
+  overflow: visible;
+  transform: translateY(var(--dy)) scale(var(--sc));
+  transition: transform 150ms cubic-bezier(0.2, 0.9, 0.3, 1.35);
+}
+
+/* Only the frontier node breathes. Bobbing all twenty-odd visible bottles
+   meant twenty-odd SVGs re-rasterising every single frame. */
+.lslevel-cell--current .lsbottle-svg {
+  animation: lsbottle-bob 3.2s ease-in-out infinite;
+  will-change: translate;
+}
+
+/* `translate` rather than `transform` so the idle bob composes with the
+   depth scale instead of overwriting it. */
+@keyframes lsbottle-bob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 calc(-2.4 * var(--u)); }
+}
+
+/* level numbers inside the bottles (sizes are SVG viewBox units) */
+.lsnum-u,
+.lsnum-l,
+.lsnum-x {
+  font-family: 'Fredoka', 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+/* the extruded base copy the lit face sits on top of. Same stroke width as the
+   lit glyph so the two silhouettes match and only the lower band escapes. */
+.lsnum-x {
+  font-size: 27px;
+  opacity: 0.55;
+  stroke-width: 4.5px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+
+.lsnum-x--l { font-size: 22px; }
+
+.lsnum-u {
+  font-size: 27px;
+  fill: #FFFFFF;
+  stroke: rgba(9, 88, 150, 0.45);
+  stroke-width: 4.5px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+
+.lsnum-l {
+  font-size: 22px;
+  fill: #8B8FC0;
+}
+
+/* locked tap → shake */
+.lslevel-cell--shake {
+  animation: lslocked-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes lslocked-shake {
+  10%, 90%      { transform: translateX(-8px) rotate(-1.5deg); }
+  20%, 80%      { transform: translateX(12px) rotate(1.5deg); }
+  30%, 50%, 70% { transform: translateX(-14px) rotate(-2deg); }
+  40%, 60%      { transform: translateX(14px) rotate(2deg); }
+  100%          { transform: translateX(0) rotate(0); }
+}
+
+/* ── rising bubbles — the painting supplies the static scenery, so the only
+   live water life left is this pair of columns ── */
+.lsdeco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lsdeco-bubbles-1 { left: 10%;  top: 30%; }
+.lsdeco-bubbles-2 { right: 10%; top: 68%; }
+
+.lsdeco-bubbles-1 span,
+.lsdeco-bubbles-2 span {
+  display: block;
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  margin: calc(5 * var(--u)) 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.25) 60%, rgba(255,255,255,0.05) 100%);
+  border: 1px solid rgba(255,255,255,0.5);
+  will-change: transform, opacity;
+  animation: lsbubble-rise 4.6s ease-in infinite;
+}
+
+.lsdeco-bubbles-1 span:nth-child(2) { animation-delay: -1.6s; width: calc(4 * var(--u)); height: calc(4 * var(--u)); }
+.lsdeco-bubbles-1 span:nth-child(3) { animation-delay: -3.1s; width: calc(5 * var(--u)); height: calc(5 * var(--u)); }
+.lsdeco-bubbles-2 span:nth-child(2) { animation-delay: -2.2s; width: calc(4.5 * var(--u)); height: calc(4.5 * var(--u)); }
+.lsdeco-bubbles-2 span:nth-child(3) { animation-delay: -3.7s; width: calc(3.5 * var(--u)); height: calc(3.5 * var(--u)); }
+
+/* Literal travel distances: a custom property inside a keyframe value keeps the
+   animation on the main thread, and six bubbles were enough to halve the
+   frame rate of the map. */
+@keyframes lsbubble-rise {
+  0%   { transform: translateY(24px); opacity: 0; }
+  25%  { opacity: 0.9; }
+  100% { transform: translateY(-88px); opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — TALL PHONE VIEWPORTS (aspect < 0.62)
+   Phones are taller than the painting's 768 × 1376, so the
+   grid grows to spend the extra water instead of leaving
+   sparse gaps between bottle rows.
+   ───────────────────────────────────────────── */
+@container (max-aspect-ratio: 0.62) {
+  .lsgrid-wrap {
+    width: min(calc(432 * var(--u)), 94cqi);
+    margin-top: calc(26 * var(--u));
+  }
+  .lsbottle-svg { height: min(calc(112 * var(--u)), 93%); }
+}
