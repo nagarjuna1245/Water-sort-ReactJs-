@@ -1,0 +1,471 @@
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM 3D LEVEL COMPLETION SCREEN
+   - Clean 3D vector stars with perfect size & spacing
+   - Clean backdrop (no outer sky image)
+   - Reliable, high-z-index clickable buttons
+   ═══════════════════════════════════════════════════════════════ */
+
+.lcp-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 30%, #1E293B 0%, #0F172A 100%);
+  padding: clamp(4px, 1.2vh, 12px);
+  z-index: 100;
+}
+
+/* ── 3D Board Frame (Strict 696:1024 Aspect Ratio) ── */
+.lcp-board-wrapper {
+  position: relative;
+  width: min(calc(100% - 12px), calc((100vh - 16px) * 0.6796875), 440px);
+  width: min(calc(100% - 12px), calc((100dvh - 16px) * 0.6796875), 440px);
+  aspect-ratio: 696 / 1024;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  border-radius: clamp(20px, 5.5vw, 32px);
+  box-shadow:
+    0 16px 44px rgba(2, 6, 23, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  animation: lcpCardPop 0.45s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+  transform: translateZ(0);
+  will-change: transform;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+@keyframes lcpCardPop {
+  0% {
+    transform: scale(0.82) translateY(24px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ── Master 3D Parchment Background ── */
+.lcp-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATED 3D STARS WITH STAGGERED ENTRANCES
+   ═══════════════════════════════════════════════ */
+.lcp-stars-stage {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  right: 0;
+  height: 22%;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.lcp-star-slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.lcp-star-slot-1 {
+  left: 25.4%;
+  top: 63.9%;
+  width: 22.7%;
+  aspect-ratio: 1;
+}
+
+.lcp-star-slot-1.is-earned {
+  animation: lcpStarDropLeft 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.32s;
+}
+
+.lcp-star-slot-2 {
+  left: 50.0%;
+  top: 56.8%;
+  width: 27%;
+  aspect-ratio: 1;
+}
+
+.lcp-star-slot-2.is-earned {
+  animation: lcpStarDropCenter 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.62s;
+}
+
+.lcp-star-slot-3 {
+  left: 74.3%;
+  top: 64.5%;
+  width: 22.4%;
+  aspect-ratio: 1;
+}
+
+.lcp-star-slot-3.is-earned {
+  animation: lcpStarDropRight 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.92s;
+}
+
+.lcp-star-slot.is-unearned {
+  opacity: 0.24;
+  filter: grayscale(1) contrast(0.85);
+}
+
+.lcp-star-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+@keyframes lcpStarDropLeft {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(-45deg); opacity: 0; }
+  60% { transform: translate(-50%, -50%) scale(1.3) rotate(-10deg); opacity: 1; }
+  80% { transform: translate(-50%, -50%) scale(0.92) rotate(-4deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes lcpStarDropCenter {
+  0% { transform: translate(-50%, -50%) scale(0) translateY(-32px); opacity: 0; }
+  55% { transform: translate(-50%, -50%) scale(1.4) translateY(4px); opacity: 1; }
+  78% { transform: translate(-50%, -50%) scale(0.93) translateY(-2px); }
+  100% { transform: translate(-50%, -50%) scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes lcpStarDropRight {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(45deg); opacity: 0; }
+  60% { transform: translate(-50%, -50%) scale(1.3) rotate(10deg); opacity: 1; }
+  80% { transform: translate(-50%, -50%) scale(0.92) rotate(4deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+.lcp-star-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 230, 80, 0.9);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lcp-star-slot-1.is-earned .lcp-star-burst {
+  animation: lcpBurstRing 0.5s ease-out 0.48s both;
+}
+
+.lcp-star-slot-2.is-earned .lcp-star-burst {
+  animation: lcpBurstRing 0.6s ease-out 0.8s both;
+}
+
+.lcp-star-slot-3.is-earned .lcp-star-burst {
+  animation: lcpBurstRing 0.5s ease-out 1.08s both;
+}
+
+@keyframes lcpBurstRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.95;
+    border-color: rgba(255, 255, 120, 0.95);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+    border-color: rgba(255, 200, 30, 0);
+  }
+}
+
+.lcp-star-sunbeams {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 140%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 235, 100, 0.45) 0%, rgba(255, 215, 0, 0.15) 50%, transparent 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: lcpBeamPulse 2.4s ease-in-out infinite 0.9s;
+}
+
+@keyframes lcpBeamPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.4; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.75; }
+}
+
+/* ═══════════════════════════════════════════════
+   DYNAMIC STATS VALUES OVERLAYS
+   ═══════════════════════════════════════════════ */
+.lcp-stat-overlay {
+  position: absolute;
+  top: 49.4%;
+  height: 5.0%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFF7DF 0%, #FFEFC6 100%);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 5;
+  animation: lcpStatFade 0.4s ease-out both 0.4s;
+}
+
+@keyframes lcpStatFade {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.lcp-stat-moves {
+  left: 16.8%;
+  width: 14%;
+}
+
+.lcp-stat-best {
+  left: 44.3%;
+  width: 14%;
+}
+
+.lcp-stat-reward {
+  left: 71.2%;
+  width: 16.5%;
+}
+
+.lcp-val-text {
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(16px, 4.6cqi, 23px);
+  font-weight: 900;
+  color: #451A03;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.lcp-reward-text {
+  color: #B45309;
+}
+
+/* ═══════════════════════════════════════════════
+   COMPACT 3D NEXT LEVEL BUTTON (Fully Clickable)
+   ═══════════════════════════════════════════════ */
+.lcp-btn-next-3d {
+  position: absolute;
+  top: 70.6%;
+  left: 13.8%;
+  width: 72.4%;
+  height: 9.8%;
+  border-radius: 9999px;
+  border: clamp(2px, 0.6cqi, 3px) solid #FFFFFF;
+  background: linear-gradient(180deg, #6BE734 0%, #30C716 48%, #1CA70A 100%);
+  box-shadow:
+    0 clamp(3px, 1cqi, 5px) 0 #126806,
+    0 clamp(6px, 2cqi, 14px) rgba(28, 167, 10, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 2cqi, 11px);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  z-index: 50;
+  padding: 0 clamp(16px, 4cqi, 24px);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+}
+
+.lcp-btn-next-3d:active {
+  transform: scale(0.96) translateY(2px);
+  box-shadow:
+    0 clamp(1px, 0.4cqi, 2px) 0 #126806,
+    0 4px 8px rgba(28, 167, 10, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  filter: brightness(0.94);
+}
+
+.lcp-next-play-icon {
+  width: clamp(16px, 4.4cqi, 22px);
+  height: clamp(16px, 4.4cqi, 22px);
+  flex-shrink: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(10, 60, 5, 0.4));
+}
+
+.lcp-next-label {
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(16px, 4.4cqi, 22px);
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow:
+    -1.5px -1.5px 0 #126806, 1.5px -1.5px 0 #126806,
+    -1.5px 1.5px 0 #126806, 1.5px 1.5px 0 #126806,
+    0 2px 4px rgba(10, 50, 5, 0.5);
+  white-space: nowrap;
+}
+
+.lcp-btn-gloss {
+  position: absolute;
+  top: 2px;
+  left: 12%;
+  right: 12%;
+  height: 40%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════
+   TACTILE INTERACTIVE BUTTON OVERLAYS (Close, Retry, Home)
+   ═══════════════════════════════════════════════ */
+.lcp-hit-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  z-index: 50;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+.lcp-btn-close {
+  top: 5.5%;
+  right: 3.5%;
+  width: 13.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.lcp-btn-close:active {
+  transform: scale(0.90);
+  filter: brightness(0.88);
+}
+
+.lcp-btn-retry {
+  top: 82.6%;
+  left: 9.5%;
+  width: 39.2%;
+  height: 8.6%;
+  border-radius: 9999px;
+}
+
+.lcp-btn-retry:active {
+  transform: scale(0.94) translateY(2px);
+  filter: brightness(0.88);
+}
+
+.lcp-btn-home {
+  top: 82.6%;
+  left: 51.3%;
+  width: 39.2%;
+  height: 8.6%;
+  border-radius: 9999px;
+}
+
+.lcp-btn-home:active {
+  transform: scale(0.94) translateY(2px);
+  filter: brightness(0.88);
+}
+
+/* ═══════════════════════════════════════════════
+   CELEBRATION CONFETTI & SHEEN
+   ═══════════════════════════════════════════════ */
+.lcp-confetti-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 7;
+}
+
+.lcp-confetti {
+  position: absolute;
+  top: -10px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cf-1 { left: 10%; background: #FFD700; animation: lcpConfettiFall 2.2s ease-in-out 0.4s both; }
+.cf-2 { left: 24%; background: #FF4081; animation: lcpConfettiFall 2.5s ease-in-out 0.6s both; }
+.cf-3 { left: 38%; background: #00E5FF; animation: lcpConfettiFall 2.1s ease-in-out 0.35s both; }
+.cf-4 { left: 52%; background: #76FF03; animation: lcpConfettiFall 2.4s ease-in-out 0.7s both; }
+.cf-5 { left: 66%; background: #FF9100; animation: lcpConfettiFall 2.3s ease-in-out 0.5s both; }
+.cf-6 { left: 78%; background: #D500F9; animation: lcpConfettiFall 2.6s ease-in-out 0.45s both; }
+.cf-7 { left: 88%; background: #FFEB3B; animation: lcpConfettiFall 2.2s ease-in-out 0.8s both; }
+.cf-8 { left: 95%; background: #00E676; animation: lcpConfettiFall 2.4s ease-in-out 0.65s both; }
+
+@keyframes lcpConfettiFall {
+  0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 0.85; }
+  100% { transform: translateY(400px) rotate(540deg) scale(0.6); opacity: 0; }
+}
+
+.lcp-sheen-sweep {
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  z-index: 6;
+  animation: lcpSheen 6s infinite ease-in-out 1.2s;
+}
+
+@keyframes lcpSheen {
+  0% { transform: translateX(-150%) rotate(25deg); opacity: 0; }
+  20% { opacity: 1; }
+  40% { transform: translateX(350%) rotate(25deg); opacity: 0; }
+  100% { transform: translateX(350%) rotate(25deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcp-board-wrapper,
+  .lcp-star-slot-1.is-earned,
+  .lcp-star-slot-2.is-earned,
+  .lcp-star-slot-3.is-earned,
+  .lcp-btn-next-3d,
+  .lcp-confetti,
+  .lcp-sheen-sweep,
+  .lcp-star-burst,
+  .lcp-star-sunbeams {
+    animation: none !important;
+  }
+  .lcp-star-slot.is-earned {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}

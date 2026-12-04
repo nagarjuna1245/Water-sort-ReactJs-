@@ -1,0 +1,873 @@
+/* ═══════════════════════════════════════════════════════════════
+   PROFILE — tropical lagoon skin built from the supplied 3D game art.
+
+   Every size is expressed in --u, where 1u = 1% of the shell width, so
+   the composition is a literal transcription of the reference mockup,
+   which measures 100u wide x 194u tall. --u clamps to the height as
+   well (0.5155cqh = 1/194 of it) so the screen can never scroll.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Locked like home: the profile is one composition, never a scrolling page.
+   `size` containment is what lets --u scale off the real screen height. */
+.mobile-screen-content:has(.pf-root) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  container-type: size;
+}
+
+.pf-root {
+  --u: min(1cqi, 0.5155cqh);
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* The lush 3D lagoon plate the mockup is rendered on — the same raster the
+   Settings screen uses, cover-cropped so sky, waterfalls and water all stay
+   in frame on any shell. */
+.pf-env {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  pointer-events: none;
+}
+
+.pf-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 50% 36%, rgba(4, 44, 66, 0) 44%, rgba(4, 44, 66, 0.26) 100%),
+    linear-gradient(180deg, rgba(8, 60, 90, 0.08) 0%, rgba(8, 60, 90, 0.20) 100%);
+}
+
+/* The composition itself is a fixed 100u x 194u canvas — the exact dimensions
+   of the mockup — centred in whatever shell it renders into. On a phone it
+   fills the width; on a squat viewport it may widen to 112u at most so the
+   scene reads as a frame margin rather than half the screen being empty. */
+.pf-stage {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: min(100cqi, calc(112 * var(--u)));
+  height: calc(194 * var(--u));
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  padding: calc(1.5 * var(--u)) 0 calc(8.5 * var(--u));
+}
+
+/* ─────────────────────── header (y 1.5 → 15.5) ─────────────────── */
+.pf-hud {
+  flex: 0 0 calc(17 * var(--u));
+  margin: 0 calc(3 * var(--u));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.pf-back {
+  flex: 0 0 auto;
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 calc(1.2 * var(--u)) calc(1.8 * var(--u)) rgba(6, 46, 72, 0.45));
+}
+.pf-back img { width: 100%; height: 100%; display: block; }
+
+/* the wooden plaque art is 3.68:1 — 54u wide puts it at 14.7u tall */
+.pf-title {
+  flex: 0 0 auto;
+  height: calc(14.7 * var(--u));
+  display: block;
+  filter: drop-shadow(0 calc(1.4 * var(--u)) calc(2 * var(--u)) rgba(70, 34, 4, 0.45));
+
+}
+
+.pf-coin {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(1.1 * var(--u));
+  height: calc(12.5 * var(--u));
+  margin-top: calc(1.5 * var(--u));
+  padding: 0 calc(2.4 * var(--u)) 0 calc(1.2 * var(--u));
+  border-radius: 999px;
+  border: calc(0.55 * var(--u)) solid #FFF6E2;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, #FFE9A8 0%, #FFC94D 52%, #F0A01B 100%);
+  box-shadow:
+    0 calc(0.9 * var(--u)) 0 #B45309,
+    0 calc(1.8 * var(--u)) calc(3.2 * var(--u)) rgba(120, 70, 8, 0.4),
+    inset 0 calc(0.35 * var(--u)) 0 rgba(255, 255, 255, 0.9);
+
+}
+
+.pf-coin-img {
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  display: block;
+  filter: drop-shadow(0 calc(0.35 * var(--u)) 0 rgba(150, 84, 6, 0.55));
+}
+
+.pf-coin-value {
+  font-weight: 700;
+  font-size: calc(5.2 * var(--u));
+  font-stretch: 78%;
+  line-height: 1;
+  color: #7C3D05;
+  text-shadow: 0 calc(0.2 * var(--u)) 0 rgba(255, 245, 210, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────── hero (42u tall) ────────────────────── */
+.pf-hero {
+  position: relative;
+  flex: 0 0 calc(42 * var(--u));
+  margin: calc(3 * var(--u)) calc(6 * var(--u)) 0;
+  border-radius: calc(12 * var(--u));
+  overflow: hidden;
+  border: calc(0.6 * var(--u)) solid rgba(255, 255, 255, 0.88);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(224, 246, 255, 0.60) 100%);
+  backdrop-filter: blur(calc(2 * var(--u))) saturate(1.3);
+  -webkit-backdrop-filter: blur(calc(2 * var(--u))) saturate(1.3);
+  box-shadow:
+    0 calc(2.2 * var(--u)) calc(5 * var(--u)) rgba(6, 46, 72, 0.30),
+    inset 0 calc(0.6 * var(--u)) 0 rgba(255, 255, 255, 0.98),
+    inset 0 calc(-1.4 * var(--u)) calc(2.8 * var(--u)) rgba(120, 200, 235, 0.30);
+
+}
+
+/* the supplied water surface, faded in behind the lower half of the glass */
+.pf-hero-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44%;
+  object-fit: cover;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 62%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 62%);
+  pointer-events: none;
+}
+
+.pf-hero-leaf {
+  position: absolute;
+  width: calc(9 * var(--u));
+  opacity: 0.95;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(0.5 * var(--u)) calc(0.9 * var(--u)) rgba(20, 70, 40, 0.3));
+}
+.pf-hero-leaf-l { left: calc(-1 * var(--u)); bottom: calc(-0.6 * var(--u)); transform: rotate(-14deg); }
+.pf-hero-leaf-r { right: calc(-1.2 * var(--u)); top: calc(-1.6 * var(--u)); transform: scaleX(-1) rotate(-16deg); }
+
+.pf-hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(4 * var(--u));
+  padding: calc(3.5 * var(--u)) calc(6 * var(--u)) 0;
+}
+
+.pf-avatar-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(26 * var(--u));
+  height: calc(29 * var(--u));
+}
+
+/* the avatar is a control: tapping it opens the picker */
+.pf-avatar-btn {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.pf-avatar {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 calc(1.2 * var(--u)) calc(2.2 * var(--u)) rgba(28, 20, 90, 0.42));
+  animation: pfFloat 3.6s ease-in-out infinite alternate 1s;
+}
+
+.pf-avatar-edit {
+  position: absolute;
+  z-index: 2;
+  right: calc(-0.6 * var(--u));
+  top: calc(-0.6 * var(--u));
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: calc(0.35 * var(--u)) solid #FFF6E2;
+  background: linear-gradient(180deg, #6FD3FF 0%, #2A8EE8 55%, #1C6BC4 100%);
+  box-shadow:
+    0 calc(0.5 * var(--u)) 0 #14487F,
+    0 calc(1 * var(--u)) calc(1.8 * var(--u)) rgba(6, 46, 72, 0.4);
+  pointer-events: none;
+}
+.pf-avatar-edit svg { width: calc(3.6 * var(--u)); height: calc(3.6 * var(--u)); }
+
+.pf-avatar-rocks {
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1.6 * var(--u));
+  transform: translateX(-50%);
+  width: calc(24 * var(--u));
+  display: block;
+  filter: drop-shadow(0 calc(0.7 * var(--u)) calc(1.2 * var(--u)) rgba(10, 50, 70, 0.35));
+}
+
+@keyframes pfFloat {
+  from { transform: translateY(0); }
+  to   { transform: translateY(calc(-0.9 * var(--u))); }
+}
+
+.pf-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(1.8 * var(--u));
+}
+
+/* the name row is a control too — tap it to rename */
+.pf-name-btn {
+  display: flex;
+  align-items: center;
+  gap: calc(1.4 * var(--u));
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pf-name-pen {
+  flex: 0 0 auto;
+  width: calc(3.6 * var(--u));
+  height: calc(3.6 * var(--u));
+  color: #EAF9FF;
+  opacity: 0.85;
+  filter: drop-shadow(0 calc(0.25 * var(--u)) 0 #124866);
+}
+
+/* white display type with a navy outline, exactly as rendered */
+.pf-name {
+  margin: 0;
+  min-width: 0;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: calc(6.4 * var(--u));
+  font-stretch: 75%;
+  line-height: 1.05;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: calc(-0.06 * var(--u));
+  text-shadow:
+    calc(0.22 * var(--u)) 0 0 #124866, calc(-0.22 * var(--u)) 0 0 #124866,
+    0 calc(0.22 * var(--u)) 0 #124866, 0 calc(-0.22 * var(--u)) 0 #124866,
+    calc(0.16 * var(--u)) calc(0.16 * var(--u)) 0 #124866,
+    calc(-0.16 * var(--u)) calc(0.16 * var(--u)) 0 #124866,
+    calc(0.16 * var(--u)) calc(-0.16 * var(--u)) 0 #124866,
+    calc(-0.16 * var(--u)) calc(-0.16 * var(--u)) 0 #124866,
+    0 calc(0.8 * var(--u)) calc(1.4 * var(--u)) rgba(6, 46, 72, 0.35);
+}
+
+.pf-rank {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(1 * var(--u));
+  height: calc(6.8 * var(--u));
+  padding: 0 calc(2.8 * var(--u));
+  border-radius: 999px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: calc(3.4 * var(--u));
+  font-stretch: 78%;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #FFF6E2;
+  border: calc(0.45 * var(--u)) solid #FFF0CE;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(180deg, #F0A94A 0%, #D9822B 55%, #B3631C 100%);
+  box-shadow:
+    0 calc(0.7 * var(--u)) 0 #7C4A15,
+    0 calc(1.4 * var(--u)) calc(2.6 * var(--u)) rgba(80, 40, 5, 0.35),
+    inset 0 calc(0.25 * var(--u)) 0 rgba(255, 235, 190, 0.7);
+  text-shadow: 0 calc(0.3 * var(--u)) 0 rgba(96, 50, 6, 0.85);
+}
+
+.pf-pills {
+  display: flex;
+  align-items: center;
+  gap: calc(1.6 * var(--u));
+}
+
+/* lucide ships fixed px — rescale every glyph onto the same --u grid */
+.pf-rank svg { width: calc(4 * var(--u)); height: calc(4 * var(--u)); }
+.pf-pill svg { width: calc(4.6 * var(--u)); height: calc(4.6 * var(--u)); }
+.pf-winbar-label svg { width: calc(3.4 * var(--u)); height: calc(3.4 * var(--u)); }
+
+.pf-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.8 * var(--u));
+  height: calc(7.4 * var(--u));
+  padding: 0 calc(2 * var(--u));
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: calc(3.3 * var(--u));
+  font-stretch: 75%;
+  white-space: nowrap;
+  color: #FFFFFF;
+  border: calc(0.4 * var(--u)) solid rgba(255, 255, 255, 0.9);
+  text-shadow: 0 calc(0.25 * var(--u)) 0 rgba(0, 0, 0, 0.22);
+  box-shadow:
+    inset 0 calc(0.35 * var(--u)) 0 rgba(255, 255, 255, 0.45),
+    0 calc(0.8 * var(--u)) calc(1.6 * var(--u)) rgba(20, 60, 90, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-pill-purple { background: linear-gradient(180deg, #B35CFF, #8B4DFF 55%, #6D28D9); }
+.pf-pill-orange { background: linear-gradient(180deg, #FFC46F, #FF9D22 55%, #E07C07); }
+
+/* The "live" pill lifts with a white veil instead of an animated `filter:
+   brightness()`: an animated filter re-paints the pill on the main thread every
+   frame, forever, and one pill was enough to hold the whole screen to 30fps. */
+.pf-pill-orange.is-live { position: relative; }
+.pf-pill-orange.is-live::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  animation: pfPillPulse 1.8s ease-in-out infinite 1.2s;
+}
+
+@keyframes pfPillPulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* win-rate HUD — one glass capsule holding track + label */
+.pf-winbar-row {
+  position: absolute;
+  z-index: 1;
+  left: calc(6 * var(--u));
+  right: calc(6 * var(--u));
+  bottom: calc(2 * var(--u));
+  height: calc(7.5 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(1.6 * var(--u));
+  padding: 0 calc(1.8 * var(--u));
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(226, 244, 255, 0.86));
+  border: calc(0.35 * var(--u)) solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 calc(0.8 * var(--u)) calc(1.8 * var(--u)) rgba(10, 70, 110, 0.22),
+    inset 0 calc(0.25 * var(--u)) 0 rgba(255, 255, 255, 0.9);
+}
+
+.pf-winbar {
+  flex: 1;
+  min-width: 0;
+  height: calc(3.6 * var(--u));
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #BFE3F5, #9FD2EC);
+  box-shadow: inset 0 calc(0.3 * var(--u)) calc(0.7 * var(--u)) rgba(60, 110, 145, 0.45);
+}
+
+.pf-winbar-fill {
+  height: 100%;
+  width: var(--wr, 0%);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, #6BEB8F 0%, #35D978 48%, #20B85B 100%);
+  box-shadow: inset 0 calc(0.25 * var(--u)) 0 rgba(255, 255, 255, 0.7);
+  /* Grows with scaleX on its own layer: animating `width` relaid out and
+     re-painted the bar every frame of the entry, right when the screen is
+     supposed to feel instant. */
+  transform-origin: left center;
+  will-change: transform;
+  animation: pfWinGrow 0.7s cubic-bezier(0.25, 0.9, 0.3, 1) both 0.25s;
+}
+
+@keyframes pfWinGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.pf-winbar-label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.8 * var(--u));
+  font-weight: 700;
+  font-size: calc(3 * var(--u));
+  font-stretch: 78%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #124866;
+}
+
+/* ─────────────────── stat grid (y 68 → 110.5) ──────────────────── */
+.pf-grid {
+  flex: 0 0 calc(37 * var(--u));
+  margin: calc(6.5 * var(--u)) calc(10 * var(--u)) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: calc(2.5 * var(--u)) calc(2 * var(--u));
+}
+
+.pf-stat {
+  --card-lip: rgba(0, 0, 0, 0.25);
+  --motif: none;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: calc(10.6 * var(--u)) 1fr;
+  align-items: center;
+  column-gap: calc(2.2 * var(--u));
+  padding: calc(2.2 * var(--u)) calc(4 * var(--u)) calc(1.4 * var(--u));
+  border-radius: calc(5.6 * var(--u));
+  border: calc(0.5 * var(--u)) solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  /* the moulded candy edge: a solid lip under the card plus a rim light on top */
+  box-shadow:
+    0 calc(1.25 * var(--u)) 0 var(--card-lip),
+    0 calc(2.4 * var(--u)) calc(3.6 * var(--u)) rgba(6, 46, 72, 0.3),
+    inset 0 calc(0.55 * var(--u)) 0 rgba(255, 255, 255, 0.8),
+    inset 0 calc(-1.3 * var(--u)) calc(2 * var(--u)) rgba(255, 255, 255, 0.3);
+
+}
+
+/* sheen sweeps off the upper-left corner instead of veiling the whole card */
+.pf-stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 58%;
+  background: linear-gradient(158deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.18) 40%,
+    rgba(255, 255, 255, 0) 64%);
+  pointer-events: none;
+}
+
+/* tone-on-tone motif parked on the right of every card */
+.pf-stat::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background: var(--motif) right center / contain no-repeat;
+  pointer-events: none;
+}
+
+.pf-stat-icon,
+.pf-stat-value,
+.pf-stat-label,
+.pf-stat .pf-chev { position: relative; z-index: 1; }
+
+.pf-stat-icon {
+  grid-area: 1 / 1;
+  width: calc(10.5 * var(--u));
+  height: calc(10.5 * var(--u));
+  display: block;
+  filter: drop-shadow(0 calc(0.7 * var(--u)) calc(1.1 * var(--u)) rgba(10, 20, 50, 0.4));
+}
+
+.pf-stat-value {
+  grid-area: 1 / 2;
+  align-self: center;
+  justify-self: start;
+  font-weight: 700;
+  font-size: calc(9.4 * var(--u));
+  font-stretch: 75%;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 calc(0.25 * var(--u)) 0 rgba(255, 255, 255, 0.7);
+}
+
+.pf-stat-label {
+  grid-area: 2 / 1 / 3 / 3;
+  align-self: end;
+  font-weight: 700;
+  font-size: calc(2.9 * var(--u));
+  font-stretch: 75%;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pf-chev {
+  grid-area: 2 / 3 / 3 / 4;
+  align-self: end;
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  justify-self: end;
+  opacity: 0.85;
+}
+
+/* Each card is a moulded candy pillow: pale at the top-left, saturated at the
+   bottom edge, a solid lip the same hue but darker, and a tone-on-tone motif. */
+.pf-card-purple {
+  --card-lip: #A76FE8;
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M42 3l1.9 5.6L50 10l-6.1 1.4L42 17l-1.9-5.6L34 10l6.1-1.4z' opacity='.42'/%3E%3Cpath d='M53 17l1.3 3.9 3.9 1.3-3.9 1.3L53 27.3l-1.3-3.8-3.9-1.3 3.9-1.3z' opacity='.3'/%3E%3Cpath d='M33 22l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' opacity='.26'/%3E%3C/g%3E%3C/svg%3E");
+  background: linear-gradient(158deg, #F2E6FF 0%, #DDBBFC 42%, #C79CF7 78%, #B583F2 100%);
+}
+.pf-card-purple .pf-stat-value { color: #4A0F8F; }
+.pf-card-purple .pf-stat-label { color: #5B1BA8; }
+.pf-card-purple .pf-chev { color: #7C3AED; }
+
+.pf-card-amber {
+  --card-lip: #F0A426;
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M18 40Q33 18 48 40z' opacity='.3'/%3E%3Cpath d='M38 40Q50 25 60 40z' opacity='.22'/%3E%3Ccircle cx='50' cy='9' r='4' opacity='.26'/%3E%3C/g%3E%3C/svg%3E");
+  background: linear-gradient(158deg, #FFF3CC 0%, #FFDD85 42%, #FCC64E 78%, #F7B32B 100%);
+}
+.pf-card-amber .pf-stat-value { color: #7A3402; }
+.pf-card-amber .pf-stat-label { color: #8A4406; }
+.pf-card-amber .pf-chev { color: #C2740C; }
+
+.pf-card-blue {
+  --card-lip: #3FB0EC;
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M22 14q6-5 12 0t12 0' opacity='.34'/%3E%3Cpath d='M18 24q6-5 12 0t12 0' opacity='.26'/%3E%3Cpath d='M26 33q6-5 12 0t12 0' opacity='.2'/%3E%3C/g%3E%3C/svg%3E");
+  background: linear-gradient(158deg, #E8FBFF 0%, #A9E8FE 42%, #74D3FB 78%, #52C2F8 100%);
+}
+.pf-card-blue .pf-stat-value { color: #073C63; }
+.pf-card-blue .pf-stat-label { color: #0B4E7E; }
+.pf-card-blue .pf-chev { color: #1A82C4; }
+
+.pf-card-green {
+  --card-lip: #52C869;
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.4'%3E%3Ccircle cx='44' cy='12' r='6.5' opacity='.34'/%3E%3Ccircle cx='53' cy='27' r='4.5' opacity='.26'/%3E%3C/g%3E%3Ccircle cx='33' cy='30' r='4' fill='%23ffffff' opacity='.22'/%3E%3C/svg%3E");
+  background: linear-gradient(158deg, #ECFCE7 0%, #B8F2B0 42%, #8BE78A 78%, #6BD973 100%);
+}
+.pf-card-green .pf-stat-value { color: #0B4A1C; }
+.pf-card-green .pf-stat-label { color: #14602A; }
+.pf-card-green .pf-chev { color: #22913E; }
+
+/* ─────────────── gameplay history (y 117 → 188) ───────────────── */
+.pf-history {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: calc(8 * var(--u)) calc(8 * var(--u)) 0;
+  padding-top: calc(5.5 * var(--u));
+
+}
+
+/* The mockup's banner is 4.3:1 while the supplied art is 3.38:1, so it is
+   squashed ~19% vertically to sit at the reference's size — the wood grain
+   never notices, and the lettering ends up the same weight. */
+.pf-history-plaque {
+  position: absolute;
+  z-index: 2;
+  top: calc(-2 * var(--u));
+  left: calc(2 * var(--u));
+  width: calc(52 * var(--u));
+  height: calc(12.5 * var(--u));
+  object-fit: fill;
+  display: block;
+  filter: drop-shadow(0 calc(1.1 * var(--u)) calc(1.8 * var(--u)) rgba(70, 34, 4, 0.45));
+}
+
+.pf-history-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: calc(0.9 * var(--u));
+  padding: calc(3.3 * var(--u)) calc(4.3 * var(--u));
+  border-radius: calc(8 * var(--u));
+  border: calc(0.6 * var(--u)) solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg,
+    rgba(240, 251, 255, 0.84) 0%,
+    rgba(198, 235, 252, 0.74) 56%,
+    rgba(158, 217, 247, 0.80) 100%);
+  backdrop-filter: blur(calc(1.8 * var(--u))) saturate(1.3);
+  -webkit-backdrop-filter: blur(calc(1.8 * var(--u))) saturate(1.3);
+  box-shadow:
+    0 calc(2 * var(--u)) calc(4.4 * var(--u)) rgba(6, 46, 72, 0.3),
+    inset 0 calc(0.6 * var(--u)) 0 rgba(255, 255, 255, 0.98),
+    inset 0 calc(-1.4 * var(--u)) 0 rgba(122, 197, 240, 0.5),
+    inset 0 calc(-2.6 * var(--u)) calc(3.4 * var(--u)) rgba(90, 175, 230, 0.32);
+}
+
+.pf-history-row {
+  /* the tiles overhang the pill by design, so rows must not clip */
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: calc(10.4 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(1 * var(--u));
+  padding: 0 calc(3.5 * var(--u)) 0 calc(1.3 * var(--u));
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBFF 52%, #E4F4FE 100%);
+  border: calc(0.3 * var(--u)) solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 calc(0.85 * var(--u)) 0 rgba(120, 186, 226, 0.55),
+    0 calc(1.4 * var(--u)) calc(2.2 * var(--u)) rgba(8, 52, 80, 0.18),
+    inset 0 calc(0.3 * var(--u)) 0 rgba(255, 255, 255, 0.95);
+}
+
+.pf-history-label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: calc(4.6 * var(--u));
+  font-stretch: 80%;
+  color: #124866;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-history-value {
+  font-weight: 700;
+  font-size: calc(5.6 * var(--u));
+  font-stretch: 78%;
+  color: #0F4C73;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────── candy tiles ────────────────────────── */
+.pf-tile {
+  flex: 0 0 auto;
+  width: calc(9.5 * var(--u));
+  height: calc(9.5 * var(--u));
+  border-radius: 30%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: calc(0.35 * var(--u)) solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 calc(0.3 * var(--u)) 0 rgba(255, 255, 255, 0.5),
+    0 calc(0.55 * var(--u)) 0 var(--tile-dark, rgba(0, 0, 0, 0.25)),
+    0 calc(1 * var(--u)) calc(1.8 * var(--u)) rgba(20, 60, 90, 0.28);
+}
+
+.pf-tile svg { width: 62%; height: 62%; }
+
+.pf-tile-purple { background: linear-gradient(180deg, #C794F9, #9A5CF0 50%, #7C3AED); --tile-dark: #57149B; }
+.pf-tile-blue   { background: linear-gradient(180deg, #7CD9FF, #2FA8EC 50%, #0E7FC7); --tile-dark: #07598F; }
+.pf-tile-pink   { background: linear-gradient(180deg, #FFA3CE, #F062A8 50%, #DB2777); --tile-dark: #A51456; }
+.pf-tile-green  { background: linear-gradient(180deg, #8AEFA8, #3ECF6B 45%, #1FA850); --tile-dark: #0E7A35; }
+.pf-tile-amber  { background: linear-gradient(180deg, #FFD98A, #FBB040 50%, #F08C00); --tile-dark: #B45309; }
+.pf-tile-teal   { background: linear-gradient(180deg, #7BE8DC, #2BC4B4 50%, #0F9E90); --tile-dark: #0B7A70; }
+
+/* ───────────────────── name / avatar dialogs ───────────────────── */
+/* Small centred windows, like the hearts dialog: the page behind stays put and
+   nothing is blurred or scroll-locked. */
+.pf-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 26, 52, 0.55);
+  animation: pfVeil 0.22s ease-out both;
+}
+
+.pf-dialog {
+  width: min(348px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 18px 16px;
+  border-radius: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F8FF 52%, #DCEEFB 100%);
+  box-shadow:
+    0 7px 0 #A9C6DF,
+    0 18px 40px rgba(4, 26, 52, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  animation: pfDialogPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pf-dialog-title {
+  margin: 0 0 12px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #1E2A5E;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.pf-dialog-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf-dialog-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 2px solid #BCD8EE;
+  background: #FFFFFF;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #124866;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(120, 186, 226, 0.35);
+}
+
+.pf-dialog-input:focus { outline: none; border-color: #2A8EE8; }
+
+.pf-dialog-btn {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pf-dialog-save {
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(100deg, #4FB6F5 0%, #2A7BEF 60%, #1E5FD8 100%);
+  text-shadow: 0 2px 0 rgba(12, 46, 110, 0.55);
+  box-shadow:
+    0 4px 0 #123C7E,
+    0 9px 18px rgba(18, 60, 126, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+.pf-dialog-cancel {
+  margin-top: 9px;
+  color: #33456E;
+  border: 2px solid rgba(51, 69, 110, 0.22);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 3px 0 rgba(169, 198, 223, 0.7);
+}
+
+.pf-avatar-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+}
+
+/* the avatars already arrive as lit circular badges, so the tile is just a ring */
+.pf-avatar-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  background: radial-gradient(circle at 50% 34%, #2E3170 0%, #1A1C46 100%);
+  box-shadow: 0 3px 0 rgba(150, 178, 205, 0.65);
+  cursor: pointer;
+}
+
+.pf-avatar-tile img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.pf-avatar-tile.is-picked {
+  border-color: #FFE9A8;
+  box-shadow:
+    0 0 0 2px #FFC94D,
+    0 0 12px rgba(255, 201, 77, 0.75),
+    0 3px 0 #B45309;
+}
+
+.pf-avatar-tile.is-picked svg {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 13px;
+  height: 13px;
+  padding: 2.5px;
+  border-radius: 50%;
+  border: 1.5px solid #FFFFFF;
+  background: #1FA356;
+  color: #FFFFFF;
+}
+
+@keyframes pfVeil {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pfDialogPop {
+  from { opacity: 0; transform: translateY(14px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-hero, .pf-grid .pf-stat, .pf-history,
+  .pf-back, .pf-title, .pf-coin { animation: none; }
+  .pf-avatar { animation: none; }
+  .pf-pill-orange.is-live { animation: none; }
+  .pf-winbar-fill { animation: none; }
+  .pf-veil, .pf-dialog { animation: none; }
+}

@@ -1,0 +1,458 @@
+/* ═══════════════════════════════════════════════════════════════
+   SETTINGS SCREEN — 3D MASTER ARTWORK & INTERACTION LAYER
+   Exact Aspect Ratio: 587 / 1024 (0.5732)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Root Container: centered, dark tropical ocean backdrop */
+.st3d-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #041220;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 3D Scene Board: fills the entire page */
+.st3d-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Master 3D Artwork Image */
+.st3d-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* On a 19.5:9 phone the ratio-locked board fills only ~75% of the height and
+   the artwork floats in a dark field, so in portrait it takes the whole
+   viewport and stretches to it (the same call Level Select makes).
+   Cover-crop was tested and cuts the top buttons and the toggles off. */
+@media (orientation: portrait) {
+  .st3d-board {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .st3d-bg {
+    object-fit: fill;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOP NAVIGATION BUTTONS (Circular Purple Hit Areas)
+   ═══════════════════════════════════════════════════════════════ */
+.st3d-btn-circle {
+  position: absolute;
+  z-index: 25;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  border-radius: 50%;
+  touch-action: manipulation;
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.st3d-btn-circle:active {
+  transform: scale(0.88);
+}
+
+/* Top-Left Back Button (←) */
+.st3d-btn-back {
+  left: 2.0%;
+  top: 1.0%;
+  width: 13.5%;
+  height: 7.5%;
+}
+
+/* Top-Right Profile Button (👤) */
+.st3d-btn-profile {
+  left: 85.0%;
+  top: 1.4%;
+  width: 12.3%;
+  height: 7.0%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   3D TOGGLE SWITCH CAPSULES
+   Cut directly from 3D master render with rounded alpha mask
+   ═══════════════════════════════════════════════════════════════ */
+.st3d-toggle-capsule {
+  position: absolute;
+  left: 67.8%;
+  width: 20.1%;
+  height: 5.08%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  border-radius: 999px;
+  z-index: 12;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.st3d-toggle-capsule:active {
+  transform: scale(0.92);
+}
+
+.st3d-toggle-capsule img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Row 1: Sound Effects Toggle */
+.st3d-toggle-sound {
+  top: 21.09%;
+}
+
+/* Row 2: Ambient Music Toggle */
+.st3d-toggle-music {
+  top: 28.91%;
+}
+
+/* Row 3: Level Timer Toggle */
+.st3d-toggle-timer {
+  top: 36.72%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INTERACTIVE ROW HIT-AREAS
+   ═══════════════════════════════════════════════════════════════ */
+.st3d-row-hit {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  height: 7.2%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  border-radius: 18px;
+  z-index: 8;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.st3d-row-hit:active {
+  transform: scale(0.985);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Row 4: Language Selector */
+.st3d-row-lang {
+  top: 52.5%;
+}
+
+/* Row 5: Privacy Policy */
+.st3d-row-privacy {
+  top: 60.3%;
+}
+
+/* Row 6: About Water Sort */
+.st3d-row-about {
+  top: 68.1%;
+}
+
+/* Row 7: Player Profile */
+.st3d-row-player {
+  top: 76.0%;
+}
+
+/* ─── Bottom Potion Bottle (Easter Egg) ─── */
+.st3d-potion-hit {
+  position: absolute;
+  left: 9%;
+  bottom: 2.2%;
+  width: 25%;
+  height: 12%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  border-radius: 50%;
+  z-index: 10;
+  transition: transform 0.15s ease;
+}
+
+.st3d-potion-hit:active {
+  transform: scale(0.92) rotate(-6deg);
+}
+
+/* Sparkle particles when potion is clicked */
+.st3d-potion-sparks {
+  position: absolute;
+  left: 12%;
+  bottom: 12%;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  gap: 8px;
+}
+
+.st3d-spark {
+  display: inline-block;
+  font-size: 20px;
+  animation: st3dFloatUp 0.8s ease-out forwards;
+}
+
+.st3d-spark.p1 { animation-delay: 0s; }
+.st3d-spark.p2 { animation-delay: 0.1s; font-size: 24px; }
+.st3d-spark.p3 { animation-delay: 0.2s; font-size: 18px; }
+
+@keyframes st3dFloatUp {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.5); }
+  40%  { opacity: 1; transform: translateY(-16px) scale(1.2); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.8); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM POPUP MODALS (Language, Privacy, About)
+   ═══════════════════════════════════════════════════════════════ */
+.st3d-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4, 18, 32, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: st3dFadeIn 0.25s ease both;
+}
+
+@keyframes st3dFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.st3d-modal {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  padding: 44px 22px 22px;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(180deg, #FFFFFF 0%, #E2F6FF 100%);
+  border: 3.5px solid #FFFFFF;
+  box-shadow:
+    0 22px 50px rgba(0, 20, 45, 0.55),
+    inset 0 2px 0 #FFFFFF,
+    inset 0 -3px 8px rgba(100, 180, 220, 0.3);
+  animation: st3dPopIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes st3dPopIn {
+  from { transform: scale(0.75) translateY(24px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Wooden Plaque Title Banner */
+.st3d-modal-banner {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 50%),
+    repeating-linear-gradient(90deg, rgba(120, 65, 20, 0.12) 0 2px, transparent 2px 38px),
+    linear-gradient(180deg, #F39C24 0%, #C96A12 55%, #8A4108 100%);
+  border: 2.5px solid #733706;
+  box-shadow:
+    0 4px 0 #5E2C04,
+    0 8px 16px rgba(60, 25, 2, 0.45),
+    inset 0 2px 0 rgba(255, 235, 180, 0.7);
+  white-space: nowrap;
+}
+
+.st3d-modal-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #FFF8E7;
+  letter-spacing: 0.02em;
+  text-shadow:
+    -1.5px 0 0 #7A3B05, 1.5px 0 0 #7A3B05, 0 -1.5px 0 #7A3B05,
+    0 2px 0 #ECA53B, 0 3px 0 #6A3203,
+    0 5px 8px rgba(70, 30, 2, 0.5);
+}
+
+/* Close Button (X) */
+.st3d-modal-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  background: linear-gradient(180deg, #FF9E9E 0%, #EF4444 55%, #B91C1C 100%);
+  box-shadow: 0 2.5px 0 #991B1B, 0 4px 8px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease;
+}
+
+.st3d-modal-x:active {
+  box-shadow: 0 0.5px 0 #991B1B;
+  transform: translateY(2px);
+}
+
+.st3d-modal-x-glyph {
+  position: relative;
+  width: 48%;
+  height: 48%;
+}
+
+.st3d-modal-x-glyph::before,
+.st3d-modal-x-glyph::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 20%;
+  border-radius: 2px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 0 rgba(100, 15, 15, 0.4);
+}
+
+.st3d-modal-x-glyph::before { transform: translateY(-50%) rotate(45deg); }
+.st3d-modal-x-glyph::after  { transform: translateY(-50%) rotate(-45deg); }
+
+/* Modal Body Text */
+.st3d-modal-text {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #1E4663;
+  text-align: center;
+}
+
+/* Primary Modal Action Button (Green Pill) */
+.st3d-modal-btn {
+  align-self: stretch;
+  height: 46px;
+  margin-top: 4px;
+  border-radius: 999px;
+  border: 2.5px solid #14803C;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(180deg, #84F3A2 0%, #2ECC71 45%, #18984E 100%);
+  box-shadow:
+    0 4px 0 #0F6E32,
+    0 8px 16px rgba(10, 80, 35, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #FFFFFF;
+  text-shadow: 0 2px 0 rgba(10, 70, 30, 0.55);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease;
+}
+
+.st3d-modal-btn:active {
+  box-shadow: 0 1px 0 #0F6E32;
+  transform: translateY(3px);
+}
+
+/* Language List */
+.st3d-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.st3d-lang-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #D2EEFC;
+  background: #F4FBFF;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #123D69;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.st3d-lang-item:hover,
+.st3d-lang-item.is-active {
+  background: #E0F5FF;
+  border-color: #38BDF8;
+  transform: translateX(4px);
+}
+
+.st3d-lang-flag {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.st3d-lang-name {
+  flex: 1;
+}
+
+.st3d-lang-check {
+  color: #16A34A;
+  font-weight: 800;
+  font-size: 16px;
+}

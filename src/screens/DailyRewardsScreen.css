@@ -1,0 +1,351 @@
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM 3D DAILY REWARDS SCREEN STYLING
+   Exact match to 3D master artwork with zero-lag mobile execution.
+   ═══════════════════════════════════════════════════════════════ */
+
+.dr3d-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 30%, #3B126E 0%, #200845 55%, #0F0324 100%);
+  padding: 0;
+  z-index: 10;
+}
+
+/* ── 3D Scene Board Wrapper (Preserves 582:1024 Ratio) ── */
+.dr3d-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  transform: translateZ(0);
+  will-change: transform;
+  container-type: size;
+  --dr-u: min(1cqi, 0.568cqh);
+}
+
+/* ── Master 3D Artwork ── */
+.dr3d-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+}
+
+@media (orientation: portrait) {
+  .dr3d-root {
+    padding: 0;
+  }
+
+  .dr3d-board {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .dr3d-bg {
+    object-fit: fill;
+  }
+}
+
+/* Hide the bottom claim button */
+.dr3d-btn-claim {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════
+   TOP HUD: COIN PILL (Crystal Clear 3D)
+   ═══════════════════════════════════════════════ */
+.dr3d-coin-pill {
+  position: absolute;
+  top: 1.4%;
+  right: 3.8%;
+  width: 31%;
+  height: 6.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 clamp(3px, calc(0.9 * var(--dr-u)), 6px);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF2 45%, #FFEEC4 100%);
+  border: 2.5px solid #FFAB00;
+  border-radius: 9999px;
+  box-shadow:
+    0 3.5px 0 #C96800,
+    0 6px 14px rgba(0, 0, 0, 0.4),
+    inset 0 1.5px 0 #FFFFFF;
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 100;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, filter 0.08s ease;
+  pointer-events: auto;
+}
+
+.dr3d-coin-pill svg {
+  width: clamp(18px, calc(7.2 * var(--dr-u)), 32px);
+  height: clamp(18px, calc(7.2 * var(--dr-u)), 32px);
+  flex-shrink: 0;
+}
+
+.dr3d-coin-pill:active {
+  transform: scale(0.95) translateY(2px) !important;
+  filter: brightness(0.92);
+}
+
+.dr3d-coin-num {
+  flex: 1;
+  text-align: center;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(12px, calc(4.2 * var(--dr-u)), 20px);
+  font-weight: 900;
+  color: #172554;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 0 2px;
+}
+
+/* ── Dynamic Day & Streak Overlays ── */
+.dr3d-day-banner {
+  position: absolute;
+  top: 39.9%;
+  left: 23.3%;
+  width: 18.2%;
+  height: 4.4%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.28em;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(13px, calc(6.0 * var(--dr-u)), 26px);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dr3d-day-banner::before {
+  content: '';
+  position: absolute;
+  inset: -0.12em -0.45em;
+  border-radius: 0.45em;
+  filter: blur(0.1em);
+  z-index: -1;
+  background: linear-gradient(90deg, #320895 0%, #4c1aa0 55%, #5420a8 100%);
+}
+
+.dr3d-day-word {
+  color: #ffffff;
+  text-shadow: 0 2px 3px rgba(18, 0, 55, 0.6);
+}
+
+.dr3d-day-num {
+  color: #ffd24a;
+  text-shadow: 0 2px 3px rgba(58, 20, 0, 0.55);
+}
+
+.dr3d-streak-val {
+  position: absolute;
+  top: 80.1%;
+  left: 77.6%;
+  width: 14.8%;
+  height: 3.2%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(12px, calc(4.8 * var(--dr-u)), 21px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: #ffd24a;
+  text-shadow: 0 2px 3px rgba(58, 20, 0, 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ═══════════════════════════════════════════════
+   INTERACTIVE TOUCH HIT-AREAS
+   ═══════════════════════════════════════════════ */
+.dr3d-hit-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  z-index: 150;
+  transition: transform 0.08s ease, filter 0.08s ease;
+  pointer-events: auto;
+}
+
+/* 1. Back Arrow Button */
+.dr3d-btn-back-arrow {
+  top: 2.8%;
+  left: 3.2%;
+  width: 13%;
+  height: 7.5%;
+  border-radius: 50%;
+  z-index: 150;
+  background: transparent;
+}
+
+.dr3d-btn-back-arrow:active {
+  transform: scale(0.95) !important;
+}
+
+/* 2. Close Button (Right 'X' Button) */
+.dr3d-btn-close {
+  top: 34.6%;
+  right: 3.2%;
+  width: 10.8%;
+  height: 6.1%;
+  border-radius: 50%;
+  z-index: 150;
+}
+
+.dr3d-btn-close:active {
+  transform: scale(0.90) !important;
+  filter: brightness(0.88);
+}
+
+/* 3. Today's Card Hit-Area */
+.dr3d-btn-today-card {
+  top: 46.8%;
+  left: 29.5%;
+  width: 21.5%;
+  height: 15.6%;
+  border-radius: 18px;
+  z-index: 150;
+}
+
+.dr3d-btn-today-card:active {
+  transform: scale(0.96) !important;
+}
+
+/* 4. Bottom 3D Claim Button */
+.dr3d-btn-claim-main {
+  top: 86.0%;
+  left: 19.5%;
+  width: 61%;
+  height: 8.6%;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(10px, calc(2.6 * var(--dr-u)), 18px);
+  box-sizing: border-box;
+  z-index: 150;
+}
+
+.dr3d-btn-claim-main.is-ready {
+  background: linear-gradient(180deg, #FEF08A 0%, #FACC15 45%, #D97706 100%);
+  border: 3px solid #FFFBEB;
+  box-shadow:
+    0 4.5px 0 #92400E,
+    0 0 18px rgba(250, 204, 21, 0.7),
+    0 8px 18px rgba(0, 0, 0, 0.4),
+    inset 0 2px 1px rgba(255, 255, 255, 0.85);
+  animation: drClaimPulse 1.8s infinite ease-in-out;
+}
+
+.dr3d-btn-claim-main.is-claimed {
+  background: linear-gradient(180deg, #4ADE80 0%, #22C55E 50%, #15803D 100%);
+  border: 2.8px solid #DCFCE7;
+  box-shadow:
+    0 4.5px 0 #14532D,
+    0 0 14px rgba(250, 204, 21, 0.45),
+    0 8px 16px rgba(0, 0, 0, 0.35),
+    inset 0 2px 1px rgba(255, 255, 255, 0.7);
+}
+
+.dr3d-btn-claim-main:active {
+  transform: scale(0.96) translateY(2px) !important;
+  filter: brightness(0.94);
+}
+
+@keyframes drClaimPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.dr3d-claim-active-label,
+.dr3d-claim-done-label {
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dr3d-claim-active-label {
+  font-size: clamp(12px, calc(4.6 * var(--dr-u)), 20px);
+  color: #422006;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dr3d-claim-done-label {
+  font-size: clamp(11px, calc(3.9 * var(--dr-u)), 17.5px);
+  color: #FFFFFF;
+  text-shadow: 0 1.5px 2px rgba(5, 46, 22, 0.75);
+  font-variant-numeric: tabular-nums;
+}
+
+.dr3d-btn-icon {
+  width: clamp(16px, calc(5.0 * var(--dr-u)), 23px);
+  height: clamp(16px, calc(5.0 * var(--dr-u)), 23px);
+  flex-shrink: 0;
+}
+
+/* ── Sparkle Burst Effect ── */
+.dr3d-sparkle-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dr-spark {
+  position: absolute;
+  font-size: clamp(22px, calc(7 * var(--dr-u)), 34px);
+  animation: drSparkleAnim 1.2s ease-out forwards;
+}
+
+.dr-spark.s1 { top: 48%; left: 35%; animation-delay: 0s; }
+.dr-spark.s2 { top: 45%; left: 50%; animation-delay: 0.15s; }
+.dr-spark.s3 { top: 52%; left: 62%; animation-delay: 0.25s; }
+
+@keyframes drSparkleAnim {
+  0%   { transform: scale(0.2) translateY(0); opacity: 0; }
+  40%  { transform: scale(1.4) translateY(-20px); opacity: 1; }
+  100% { transform: scale(0.8) translateY(-50px); opacity: 0; }
+}

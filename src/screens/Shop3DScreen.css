@@ -1,0 +1,647 @@
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM 3D SHOP SCREEN — EXACT MATCH TO MASTER ARTWORK
+   - 100% Responsive & Fixed to Viewport (No outer page scroll)
+   - Centered Wooden Plaque holding Bottles & Tubes
+   - Owned Count on the Right Side of Bottles & Tubes
+   - Strictly 3 Columns Grid with Balanced Spacing
+   ═══════════════════════════════════════════════════════════════ */
+
+.shop3d-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 25%, #2A0845 0%, #150226 70%, #0B0114 100%);
+  padding: 0;
+  z-index: 10;
+}
+
+/* ── Master Board Frame (Fixed, Responsive, Max 440px) ── */
+.shop3d-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* ── 3D Master Artwork Background ── */
+.shop3d-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   TOP HUD: BACK BUTTON & COIN PILL
+   ═══════════════════════════════════════════════ */
+
+/* 1. Back Button (Top-Left 3D Purple Circle) */
+.shop3d-btn-back {
+  position: absolute;
+  top: 5.2%;
+  left: 10.6%;
+  transform: translate(-50%, -50%);
+  width: 14.5%;
+  min-width: 48px;
+  min-height: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 50;
+  touch-action: manipulation;
+  transition: transform 0.08s ease;
+}
+
+.shop3d-btn-back:active {
+  transform: translate(-50%, -50%) scale(0.92) !important;
+}
+
+/* 2. Coin Pill Value (Top-Right inside Golden Capsule) */
+.shop3d-coin-val {
+  position: absolute;
+  top: 4.6%;
+  left: 83.6%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-size: clamp(14px, 3.8cqi, 19px);
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1;
+  text-shadow:
+    -1.5px -1.5px 0 #5E2600, 1.5px -1.5px 0 #5E2600,
+    -1.5px 1.5px 0 #5E2600, 1.5px 1.5px 0 #5E2600,
+    0 2px 4px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 20;
+}
+
+.shop3d-coin-hitbox {
+  position: absolute;
+  top: 1.8%;
+  right: 4.2%;
+  width: 32%;
+  height: 6.0%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 19;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ═══════════════════════════════════════════════
+   CATEGORY TABS: BOTTLES / TUBES (Inside 3D Plaque)
+   ═══════════════════════════════════════════════ */
+.shop3d-plaque-tabs {
+  position: absolute;
+  top: 11.2%;
+  left: 17.2%;
+  width: 65.0%;
+  height: 5.8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px;
+  box-sizing: border-box;
+  z-index: 20;
+}
+
+.shop3d-tab-btn {
+  flex: 1;
+  height: 100%;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(13px, 3.5cqi, 16.5px);
+  font-weight: 800;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, filter 0.08s ease;
+  box-sizing: border-box;
+  padding: 0 4px;
+}
+
+.shop3d-tab-btn:active {
+  transform: scale(0.95) !important;
+}
+
+/* Active Glowing Magenta Pill */
+.shop3d-tab-btn.is-active {
+  background: linear-gradient(180deg, #D946EF 0%, #A21CAF 52%, #86198F 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow:
+    0 0 12px rgba(217, 70, 239, 0.75),
+    0 3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  cursor: default;
+}
+
+/* Inactive Tab */
+.shop3d-tab-btn.is-inactive {
+  background: transparent;
+  color: #4C1D95;
+}
+
+.shop3d-tab-icon {
+  width: clamp(15px, 3.8cqi, 18px);
+  height: clamp(15px, 3.8cqi, 18px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ═══════════════════════════════════════════════
+   OWNED COUNT CHIP (Right Side of Bottles & Tubes)
+   ═══════════════════════════════════════════════ */
+.shop3d-owned-badge {
+  position: absolute;
+  top: 11.4%;
+  right: 2.4%;
+  height: 5.4%;
+  padding: 0 8px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 65%, #F3E8FF 100%);
+  border: 1.8px solid rgba(168, 85, 247, 0.5);
+  border-radius: 9999px;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(10px, 2.6cqi, 12.5px);
+  font-weight: 800;
+  color: #1E1035;
+  white-space: nowrap;
+  box-sizing: border-box;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.shop3d-check-blue {
+  color: #0284C7;
+  font-weight: 900;
+  font-size: 11px;
+}
+
+/* ═══════════════════════════════════════════════
+   COLLECTION BOARD HEADER BANNER
+   ═══════════════════════════════════════════════ */
+.shop3d-board-header {
+  position: absolute;
+  top: 18.2%;
+  left: 8%;
+  right: 8%;
+  text-align: center;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.shop3d-board-title {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(17px, 4.4cqi, 22px);
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  margin: 0;
+  text-shadow:
+    -1.5px -1.5px 0 #3B0764, 1.5px -1.5px 0 #3B0764,
+    -1.5px 1.5px 0 #3B0764, 1.5px 1.5px 0 #3B0764,
+    0 2px 6px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.shop3d-star-gold {
+  color: #FACC15;
+  font-size: 15px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+}
+
+.shop3d-board-sub {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(10.5px, 2.7cqi, 12.5px);
+  font-weight: 800;
+  color: #FDE047;
+  margin-top: 1px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.3px;
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLLABLE 3D CARDS GRID (STRICTLY 3 COLUMNS)
+   ═══════════════════════════════════════════════ */
+.shop3d-grid-viewport {
+  position: absolute;
+  top: 24.5%;
+  left: 8.5%;
+  right: 8.5%;
+  bottom: 6.8%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 2px 18px;
+  box-sizing: border-box;
+  z-index: 12;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Elegant scrollbar styling */
+.shop3d-grid-viewport::-webkit-scrollbar {
+  width: 4px;
+}
+.shop3d-grid-viewport::-webkit-scrollbar-track {
+  background: rgba(40, 10, 80, 0.2);
+  border-radius: 9999px;
+}
+.shop3d-grid-viewport::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D946EF, #8B5CF6);
+  border-radius: 9999px;
+}
+
+/* 3 strictly equal columns */
+.shop3d-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── 3D White Card ── */
+.shop3d-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 65%, #F3E8FF 100%);
+  border-radius: clamp(11px, 2.9cqi, 15px);
+  border: 1.8px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 3px 8px rgba(18, 4, 40, 0.45),
+    inset 0 1px 0 #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 3px 6px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+}
+
+.shop3d-card:active {
+  transform: scale(0.96) translateY(1.5px) !important;
+  filter: brightness(0.95);
+}
+
+/* Selected Card (Glowing Lime Green Aura) */
+.shop3d-card.is-selected {
+  border-color: #4ADE80;
+  box-shadow:
+    0 0 0 2px #4ADE80,
+    0 0 12px rgba(74, 222, 128, 0.65),
+    0 3px 8px rgba(18, 4, 40, 0.45),
+    inset 0 1px 0 #FFFFFF;
+}
+
+/* 1. Rarity Badge (Top-Left Pill) */
+.shop3d-rarity-badge {
+  position: absolute;
+  top: 3.5px;
+  left: 3.5px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(7.5px, 1.9cqi, 9px);
+  font-weight: 900;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 1px 4.5px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  line-height: 1.1;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.shop3d-rarity-badge.free {
+  background: linear-gradient(180deg, #4ADE80 0%, #22C55E 60%, #16A34A 100%);
+}
+.shop3d-rarity-badge.common {
+  background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 60%, #0284C7 100%);
+}
+.shop3d-rarity-badge.rare {
+  background: linear-gradient(180deg, #F43F5E 0%, #D946EF 60%, #C026D3 100%);
+}
+.shop3d-rarity-badge.epic {
+  background: linear-gradient(180deg, #C084FC 0%, #A855F7 60%, #7E22CE 100%);
+}
+.shop3d-rarity-badge.legendary {
+  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 60%, #D97706 100%);
+}
+
+/* 2. Selected Checkmark Circle (Top-Right) */
+.shop3d-check-badge {
+  position: absolute;
+  top: 3.5px;
+  right: 3.5px;
+  width: clamp(13px, 3.2cqi, 16px);
+  height: clamp(13px, 3.2cqi, 16px);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #4ADE80 0%, #22C55E 100%);
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 1.2px 3px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 8.5px;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 3. Center Preview Area */
+.shop3d-pod {
+  position: relative;
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* Radial Ray Burst Glow Behind Item */
+.shop3d-burst-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(220, 180, 255, 0.45) 50%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shop3d-card.is-selected .shop3d-burst-glow {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(134, 239, 172, 0.6) 50%, transparent 72%);
+}
+
+/* 4. Item Name */
+.shop3d-item-title {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: clamp(9px, 2.4cqi, 11px);
+  color: #1E1035;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 96%;
+  max-width: 96%;
+  margin: 2px 0 3px;
+}
+
+/* 5. Bottom Action Button */
+.shop3d-action-btn {
+  width: 92%;
+  height: clamp(20px, 4.6cqi, 23px);
+  border-radius: 9999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: clamp(9px, 2.3cqi, 10.5px);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0 3px;
+  box-sizing: border-box;
+  transition: transform 0.08s ease, filter 0.08s ease;
+}
+
+/* Selected Button (Green Pill) */
+.shop3d-btn-selected {
+  background: linear-gradient(180deg, #4ADE80 0%, #22C55E 55%, #16A34A 100%);
+  box-shadow:
+    0 2px 0 #15803D,
+    0 2.5px 5px rgba(34, 197, 94, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(10, 80, 20, 0.4);
+}
+
+/* Equip Button (Lavender Blue Pill) */
+.shop3d-btn-equip {
+  background: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 55%, #DDD6FE 100%);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow:
+    0 2px 0 #8B5CF6,
+    0 2.5px 5px rgba(139, 92, 246, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: #5B21B6;
+  font-weight: 900;
+}
+
+/* Price Buy Button (Golden Candy Pill) */
+.shop3d-btn-buy {
+  background: linear-gradient(180deg, #FDE047 0%, #FACC15 50%, #EAB308 100%);
+  box-shadow:
+    0 2px 0 #B45309,
+    0 2.5px 5px rgba(234, 179, 8, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: #78350F;
+  font-weight: 900;
+}
+
+/* Mini Gold Coin Medallion Inside Buy Button */
+.shop3d-coin-mini {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px rgba(140, 50, 0, 0.4));
+}
+
+/* ═══════════════════════════════════════════════
+   MAGICAL BUY CONFIRMATION MODAL
+   ═══════════════════════════════════════════════ */
+.shop3d-modal-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 2, 20, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+  animation: shopFadeIn 0.18s ease both;
+}
+
+@keyframes shopFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.shop3d-modal-card {
+  position: relative;
+  width: min(88%, 320px);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 60%, #F3E8FF 100%);
+  border: 3px solid #D946EF;
+  border-radius: 24px;
+  padding: 20px 18px 18px;
+  box-shadow:
+    0 0 24px rgba(217, 70, 239, 0.6),
+    0 16px 36px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  box-sizing: border-box;
+  animation: shopCardPop 0.25s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes shopCardPop {
+  0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.shop3d-modal-preview {
+  margin: 4px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shop3d-modal-title {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #1E1035;
+  margin: 0 0 4px;
+}
+
+.shop3d-modal-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #6B21A8;
+  margin: 0 0 12px;
+}
+
+.shop3d-modal-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FEF08A;
+  border: 1.5px solid #EAB308;
+  border-radius: 9999px;
+  padding: 5px 14px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  color: #854D0E;
+  margin-bottom: 16px;
+}
+
+.shop3d-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.shop3d-modal-btn {
+  flex: 1;
+  height: 42px;
+  border-radius: 9999px;
+  border: none;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.08s ease;
+}
+
+.shop3d-modal-btn:active {
+  transform: scale(0.95);
+}
+
+.shop3d-btn-cancel {
+  background: #E5E7EB;
+  color: #4B5563;
+  box-shadow: 0 2.5px 0 #9CA3AF;
+}
+
+.shop3d-btn-confirm {
+  background: linear-gradient(180deg, #4ADE80 0%, #22C55E 100%);
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #15803D, 0 4px 10px rgba(34, 197, 94, 0.4);
+}
+
+/* Toast Message */
+.shop3d-toast {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 10, 50, 0.95);
+  border: 2px solid #F59E0B;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  color: #FFFFFF;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  animation: shopToastIn 0.25s ease both;
+}
+
+@keyframes shopToastIn {
+  0% { transform: translate(-50%, -15px); opacity: 0; }
+  100% { transform: translate(-50%, 0); opacity: 1; }
+}
