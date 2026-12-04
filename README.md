@@ -28,11 +28,11 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 ## 📸 Game Screenshots
 
 <p align="center">
-  <img src="./home-screen.png" width="180" alt="Home Screen">
+  <img src="./src/assets/Screenshots/Screenshot 2026-11-17 110613.png" width="180" alt="Home Screen">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./level-selection.png" width="180" alt="Level Selection">
+  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110625.png" width="180" alt="Level Selection">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./gameplay-level-8.png" width="180" alt="Gameplay">
+  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110720.png" width="180" alt="Gameplay">
 </p>
 
 <p align="center">
@@ -46,11 +46,11 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 <br>
 
 <p align="center">
-  <img src="./settings.png" width="180" alt="Settings">
+  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110845.png" width="180" alt="Settings">
   &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="./player-profile.png" width="180" alt="Player Profile">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./daily-rewards.png" width="180" alt="Daily Rewards">
+  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110745.png" width="180" alt="Shop">
 </p>
 
 <p align="center">
@@ -58,7 +58,7 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
   &nbsp;&nbsp;&nbsp;&nbsp;
   <b>👤 Player Profile</b>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <b>🎁 Daily Rewards</b>
+  <b>🎁Shop</b>
 </p>
 
 ---
