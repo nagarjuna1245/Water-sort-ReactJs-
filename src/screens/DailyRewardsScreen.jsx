@@ -134,9 +134,9 @@ export const DailyRewardsScreen = () => {
 
         {/* ── INTERACTIVE TOUCH HIT-AREAS ── */}
 
-        {/* 1. Back Button (Top-Left Circular Purple Button) */}
+        {/* 1. Back Arrow Button (Transparent overlay over painted arrow) */}
         <button
-          className="dr3d-hit-btn dr3d-btn-back"
+          className="dr3d-hit-btn dr3d-btn-back-arrow"
           onClick={handleBack}
           aria-label="Back to home"
           type="button"
@@ -157,21 +157,6 @@ export const DailyRewardsScreen = () => {
           aria-label={claimedToday ? "Already claimed today" : "Claim today's reward"}
           type="button"
         />
-
-        {/* 4. Main Bottom Action Button */}
-        <button
-          className={`dr3d-hit-btn dr3d-btn-claim ${claimedToday ? 'is-claimed' : 'is-ready'}`}
-          onClick={handleClaim}
-          aria-label={claimedToday ? "Claimed Today!" : "Claim Reward"}
-          type="button"
-        >
-          {!claimedToday && (
-            <span className="dr3d-claim-active-label">
-              <GiftIcon3D />
-              <span>Claim Reward!</span>
-            </span>
-          )}
-        </button>
 
         {/* Success burst sparkle animation when claimed */}
         {justClaimed && (

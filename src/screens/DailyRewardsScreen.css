@@ -16,24 +16,20 @@
   -webkit-user-select: none;
   box-sizing: border-box;
   background: radial-gradient(circle at 50% 30%, #3B126E 0%, #200845 55%, #0F0324 100%);
-  padding: clamp(4px, 1.2vh, 10px);
+  padding: 0;
   z-index: 10;
 }
 
 /* ── 3D Scene Board Wrapper (Preserves 582:1024 Ratio) ── */
 .dr3d-board {
   position: relative;
-  width: min(100%, calc((100vh - 16px) * 0.568359375), 440px);
-  width: min(100%, calc((100dvh - 16px) * 0.568359375), 440px);
-  aspect-ratio: 582 / 1024;
-  max-height: calc(100vh - 16px);
-  max-height: calc(100dvh - 16px);
-  margin: auto;
-  border-radius: clamp(18px, 4.5vw, 28px);
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow:
-    0 16px 44px rgba(4, 10, 30, 0.65),
-    0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
   transform: translateZ(0);
   will-change: transform;
   /* The overlays' font sizes are written in cqi so they track the artwork, not
@@ -48,7 +44,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   pointer-events: none;
   display: block;
 }
@@ -76,6 +72,11 @@
   }
 }
 
+/* Hide the bottom claim button */
+.dr3d-btn-claim {
+  display: none !important;
+}
+
 /* ═══════════════════════════════════════════════
    TOP HUD: COIN PILL (Crystal Clear 3D)
    ═══════════════════════════════════════════════ */
@@ -98,10 +99,11 @@
     inset 0 1.5px 0 #FFFFFF;
   box-sizing: border-box;
   cursor: pointer;
-  z-index: 10;
+  z-index: 100;
   outline: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.08s ease, filter 0.08s ease;
+  pointer-events: auto;
 }
 
 .dr3d-coin-pill:active {
@@ -207,24 +209,24 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   padding: 0;
-  z-index: 10;
+  z-index: 150;
   transition: transform 0.08s ease, filter 0.08s ease;
+  pointer-events: auto;
 }
 
-/* 1. Back Button (Top-Left Circular Button) */
-.dr3d-btn-back {
-  top: 1.4%;
-  left: 3.8%;
-  width: 11.6%;
-  /* 11.6% of the art's width expressed in art-height units (x 582/1024), so the
-     box stays on the painted button when the artwork is stretched. */
-  height: 6.6%;
+/* 1. Back Arrow Button (Transparent overlay over the painted arrow) */
+.dr3d-btn-back-arrow {
+  top: 2.8%;
+  left: 3.2%;
+  width: 13%;
+  height: 7.5%;
   border-radius: 50%;
+  z-index: 150;
+  background: transparent;
 }
 
-.dr3d-btn-back:active {
-  transform: scale(0.90) !important;
-  filter: brightness(0.88);
+.dr3d-btn-back-arrow:active {
+  transform: scale(0.95) !important;
 }
 
 /* 2. Close Button (Right 'X' Button) */
@@ -234,6 +236,7 @@
   width: 10.8%;
   height: 6.1%;
   border-radius: 50%;
+  z-index: 150;
 }
 
 .dr3d-btn-close:active {
@@ -248,10 +251,20 @@
   width: 21.5%;
   height: 15.6%;
   border-radius: 18px;
+  z-index: 150;
 }
 
 .dr3d-btn-today-card:active {
   transform: scale(0.96) !important;
+}
+
+/* Debug outline for buttons - remove in production */
+.dr3d-btn-close:hover {
+  background: rgba(255, 0, 0, 0.2);
+}
+
+.dr3d-btn-today-card:hover {
+  background: rgba(0, 255, 0, 0.2);
 }
 
 /* 4. Bottom Main Action Button.
