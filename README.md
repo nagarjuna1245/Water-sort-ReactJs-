@@ -8,9 +8,7 @@ An interactive color-sorting puzzle game featuring animated liquid pouring, prog
 
 <br>
 
-<a href="https://water-sort-puzzle4.vercel.app/">
-  <img src="https://img.shields.io/badge/PLAY_GAME-Live_Demo-20C997?style=for-the-badge" alt="Play Game">
-</a>
+🚀 **[Play Water Sort Puzzle – Live Demo](https://water-sort-reactjs-main.vercel.app/)**
 <a href="https://github.com/nagarjuna1245/Water-sort-ReactJs-">
   <img src="https://img.shields.io/badge/VIEW_PROJECT-GitHub-24292F?style=for-the-badge&logo=github" alt="GitHub Repository">
 </a>
