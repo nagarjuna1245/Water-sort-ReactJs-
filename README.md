@@ -1,3 +1,4 @@
+
 <div align="center">
 
 # 💧 Water Sort Puzzle
@@ -7,7 +8,7 @@
 An interactive color-sorting puzzle game featuring animated liquid pouring, progressive levels, daily rewards, achievements, and customizable gameplay.
 
 <a href="https://water-sort-reactjs-main.vercel.app/">
-  <img src="https://img.shields.io/badge/🎮_Play_Game-Live_Demo-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" />
+  <img src="https://img.shields.io/badge/🎮_Play_Game-Live_Demo-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" alt="Play Live Demo" />
 </a>
 
 ---
@@ -21,11 +22,11 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 ## 📸 Game Screenshots
 
 <p align="center">
-  <img src="./src/assets/Screenshots/Screenshot 2026-11-17 110613.png" width="180" alt="Home Screen">
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110613.png" width="180" alt="Home Screen" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110625.png" width="180" alt="Level Selection">
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110625.png" width="180" alt="Level Selection" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110720.png" width="180" alt="Gameplay">
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110720.png" width="180" alt="Gameplay" />
 </p>
 
 <p align="center">
@@ -36,14 +37,14 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
   <b>🧪 Gameplay</b>
 </p>
 
-<br>
+<br/>
 
 <p align="center">
-  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110845.png" width="180" alt="Settings">
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110845.png" width="180" alt="Settings" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./player-profile.png" width="180" alt="Player Profile">
+  <img src="./player-profile.png" width="180" alt="Player Profile" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110745.png" width="180" alt="Shop">
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110745.png" width="180" alt="Shop" />
 </p>
 
 <p align="center">
@@ -51,7 +52,7 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
   &nbsp;&nbsp;&nbsp;&nbsp;
   <b>👤 Player Profile</b>
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <b>🎁Shop</b>
+  <b>🎁 Shop</b>
 </p>
 
 ---
@@ -59,6 +60,7 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 ## ✨ Features
 
 ### 🧪 Interactive Gameplay
+
 - Classic color-sorting puzzle mechanics.
 - Animated liquid pouring and bottle tilting.
 - Automatic move validation.
@@ -69,6 +71,7 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 - Automatic puzzle completion detection.
 
 ### 🎯 Levels & Progression
+
 - Normal and Hard difficulty modes.
 - Dynamic puzzle generation.
 - Progressive level unlocking.
@@ -77,6 +80,7 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 - Star ratings and gameplay rewards.
 
 ### 🏆 Player Achievements
+
 - Player statistics and win tracking.
 - Achievement progression.
 - Hint and undo usage statistics.
@@ -85,6 +89,7 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 - Coin collection and rewards.
 
 ### 🎁 Daily Rewards & Challenges
+
 - Daily challenge system.
 - Daily reward claiming.
 - Progress tracking.
@@ -92,6 +97,7 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 - Date-based challenge resets.
 
 ### 🎨 Customization
+
 - Selectable game themes.
 - Customizable bottles and tubes.
 - Unlockable items.
@@ -99,6 +105,7 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 - Personalized gameplay appearance.
 
 ### 🔊 Audio & Interaction
+
 - Pouring and dropping sound effects.
 - Victory and tap sounds.
 - Background music.
@@ -106,7 +113,15 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 - Optional vibration or haptic feedback where supported.
 
 ### 💾 Persistent Progress
-Player progress is saved using browser `localStorage`, including coins, unlocked levels, completed levels, achievements, selected themes, gameplay statistics, daily rewards, and audio preferences.
+
+Player progress is saved using browser `localStorage`, including:
+
+- Coins and unlocked levels.
+- Completed levels and achievements.
+- Selected themes.
+- Gameplay statistics.
+- Daily rewards.
+- Audio preferences.
 
 ---
 
@@ -127,6 +142,7 @@ A valid pour requires:
 5. The game checks whether the puzzle is complete after each valid move.
 
 ### Core Logic
+
 - Move validation.
 - Liquid transfer calculations.
 - Bottle capacity management.
@@ -139,10 +155,10 @@ A valid pour requires:
 
 ## 🖥️ Game Screens
 
-The application includes multiple screens designed for different gameplay activities:
+The application includes multiple screens designed for different gameplay activities.
 
 | Screen | Description |
-|---|---|
+|:---|:---|
 | 🏠 Home | Main menu and game navigation |
 | 📘 Instructions | Learn the puzzle rules |
 | 🎯 Level Selection | Choose available levels |
@@ -165,27 +181,40 @@ The gameplay layout adapts to different screen sizes and puzzle configurations b
 
 ---
 
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|:---|:---|
+| React JS | Component-based UI development |
+| JavaScript | Game logic and interactions |
+| HTML5 | Application structure |
+| CSS3 | Styling, animations and responsive design |
+| Vercel | Application deployment |
+| Git & GitHub | Version control and source code management |
+
+---
+
 ## 🚀 Run Locally
 
-**1. Clone the repository**
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/nagarjuna1245/Water-sort-ReactJs-.git
 ```
 
-**2. Navigate to the project directory**
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Water-sort-ReactJs-
 ```
 
-**3. Install dependencies**
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-**4. Start the development server**
+### 4. Start the Development Server
 
 ```bash
 npm run dev
@@ -207,3 +236,47 @@ Open the local URL displayed in your terminal to play the game.
 - Push notifications and gameplay analytics.
 
 ---
+
+## 🌐 Live Demo
+
+<div align="center">
+
+### Ready to Challenge Your Brain? 🧠
+
+<a href="https://water-sort-reactjs-main.vercel.app/">
+  <img src="https://img.shields.io/badge/🎮_PLAY_NOW-Water_Sort_Puzzle-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" alt="Play Water Sort Puzzle" />
+</a>
+
+</div>
+
+---
+
+## 👨‍💻 Developer
+
+<div align="center">
+
+### Venkata Nagarjuna Kotha
+
+Full Stack Developer | React JS | JavaScript
+
+<a href="https://github.com/nagarjuna1245">
+  <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" />
+</a>
+
+<a href="https://www.linkedin.com/in/nagarjuna-kotha/">
+  <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+</a>
+
+<a href="mailto:nagarjunakotha378@gmail.com">
+  <img src="https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
+</a>
+
+<br/><br/>
+
+⭐ If you like this project, consider giving it a star!
+
+**Built with ❤️ using React JS**
+
+</div>
+
+</div>
