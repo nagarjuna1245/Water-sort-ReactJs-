@@ -1,6 +1,3 @@
-
-<!-- ============================ HEADER ============================ -->
-
 <div align="center">
 
 # 💧 Water Sort Puzzle
@@ -9,8 +6,13 @@
 
 An interactive color-sorting puzzle game featuring animated liquid pouring, progressive levels, daily rewards, achievements, and customizable gameplay.
 
-<a href="https://water-sort-reactjs-main.vercel.app/">
-  <img src="https://img.shields.io/badge/🎮_Play_Game-Live_Demo-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" />
+<br>
+
+<a href="https://water-sort-puzzle4.vercel.app/">
+  <img src="https://img.shields.io/badge/PLAY_GAME-Live_Demo-20C997?style=for-the-badge" alt="Play Game">
+</a>
+<a href="https://github.com/nagarjuna1245/Water-sort-ReactJs-">
+  <img src="https://img.shields.io/badge/VIEW_PROJECT-GitHub-24292F?style=for-the-badge&logo=github" alt="GitHub Repository">
 </a>
 
 </div>
@@ -19,202 +21,178 @@ An interactive color-sorting puzzle game featuring animated liquid pouring, prog
 
 ## 📖 About the Project
 
-Water Sort Puzzle is an interactive puzzle game developed using React.js. The objective is to sort colored liquids into separate bottles until each bottle contains only one color.
+Water Sort Puzzle is an interactive puzzle game where players sort colored liquids into separate bottles until each bottle contains a single color.
 
-The game includes multiple difficulty levels, smooth pouring animations, player achievements, daily rewards, customizable themes, and progress tracking.
+The game combines engaging puzzle mechanics, animated interactions, dynamic level generation, and player progression to create an enjoyable gaming experience.
 
-## 📸 Screenshots
+## 📸 Game Screenshots
 
-<div align="center">
+<p align="center">
+  <img src="./src/assets/Screenshots/Screenshot 2026-11-17 110613.png" width="180" alt="Home Screen">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110625.png" width="180" alt="Level Selection">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110720.png" width="180" alt="Gameplay">
+</p>
 
-<img src="./src/assets/Screenshots/Screenshot 2026-11-17 110613.png" width="220" alt="Home Screen" />
-<img src="./src/assets/Screenshots/Screenshot 2026-11-17 110625.png" width="220" alt="Level Selection" />
-<img src="./src/assets/Screenshots/Screenshot 2026-11-17 110720.png" width="220" alt="Gameplay Screen" />
+<p align="center">
+  <b>🏠 Home Screen</b>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <b>🎯 Level Selection</b>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <b>🧪 Gameplay</b>
+</p>
 
-<br/><br/>
+<br>
 
-<img src="./src/assets/Screenshots/Screenshot 2026-11-17 110845.png" width="220" alt="Level Complete" />
-<img src="./src/assets/Screenshots/Screenshot 2026-11-17 110745.png" width="220" alt="Game Screen" />
+<p align="center">
+  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110845.png" width="180" alt="Settings">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="./player-profile.png" width="180" alt="Player Profile">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="src/assets/Screenshots/Screenshot 2026-11-17 110745.png" width="180" alt="Shop">
+</p>
 
-</div>
+<p align="center">
+  <b>⚙️ Settings</b>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <b>👤 Player Profile</b>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <b>🎁Shop</b>
+</p>
 
 ---
 
 ## ✨ Features
 
-### 🎮 Interactive Gameplay
+### 🧪 Interactive Gameplay
+- Classic color-sorting puzzle mechanics.
+- Animated liquid pouring and bottle tilting.
+- Automatic move validation.
+- Dynamic liquid transfer.
+- Undo and restart functionality.
+- Hint system and additional tube options.
+- Move counter and best-move tracking.
+- Automatic puzzle completion detection.
 
-<p align="left">
-Classic color-sorting gameplay<br/>
-Smooth animated liquid pouring and bottle tilting<br/>
-Move validation and dynamic liquid transfer<br/>
-Undo and restart functionality<br/>
-Hint and additional tube options<br/>
-Move counter and best-move tracking<br/>
-Automatic level completion detection
-</p>
+### 🎯 Levels & Progression
+- Normal and Hard difficulty modes.
+- Dynamic puzzle generation.
+- Progressive level unlocking.
+- Increasing puzzle complexity.
+- Level completion tracking.
+- Star ratings and gameplay rewards.
 
-### 🏆 Levels & Progression
-
-<p align="left">
-Normal and Hard difficulty modes<br/>
-Dynamic puzzle generation<br/>
-Progressive level unlocking<br/>
-Increasing puzzle complexity<br/>
-Level completion tracking<br/>
-Star ratings and rewards
-</p>
-
-### 👤 Player Achievements
-
-<p align="left">
-Player statistics and win tracking<br/>
-Achievement progression<br/>
-Hint and undo usage statistics<br/>
-Best-move records<br/>
-Daily login streaks<br/>
-Coins and reward tracking
-</p>
+### 🏆 Player Achievements
+- Player statistics and win tracking.
+- Achievement progression.
+- Hint and undo usage statistics.
+- Best-move records.
+- Daily streak tracking.
+- Coin collection and rewards.
 
 ### 🎁 Daily Rewards & Challenges
-
-<p align="left">
-Daily challenge system<br/>
-Daily reward claiming<br/>
-Challenge progress tracking<br/>
-Streak-based rewards<br/>
-Date-based reward resets
-</p>
+- Daily challenge system.
+- Daily reward claiming.
+- Progress tracking.
+- Streak-based rewards.
+- Date-based challenge resets.
 
 ### 🎨 Customization
-
-<p align="left">
-Multiple visual themes<br/>
-Customizable bottles and tubes<br/>
-Unlockable customization items<br/>
-In-game coin system<br/>
-Personalized gameplay appearance
-</p>
+- Selectable game themes.
+- Customizable bottles and tubes.
+- Unlockable items.
+- In-game coin system.
+- Personalized gameplay appearance.
 
 ### 🔊 Audio & Interaction
-
-<p align="left">
-Liquid pouring and dropping sound effects<br/>
-Victory and button interaction sounds<br/>
-Background music<br/>
-Interactive game controls<br/>
-Optional vibration and haptic feedback where supported
-</p>
+- Pouring and dropping sound effects.
+- Victory and tap sounds.
+- Background music.
+- Sound and music controls.
+- Optional vibration or haptic feedback where supported.
 
 ### 💾 Persistent Progress
-
-<p align="left">
-Local storage-based progress saving<br/>
-Coin and reward tracking<br/>
-Unlocked and completed levels<br/>
-Achievement and theme preferences<br/>
-Gameplay statistics<br/>
-Daily rewards and streak information<br/>
-Audio preferences
-</p>
+Player progress is saved using browser `localStorage`, including coins, unlocked levels, completed levels, achievements, selected themes, gameplay statistics, daily rewards, and audio preferences.
 
 ---
 
 ## 🧠 Game Logic
 
-Each bottle has a capacity of **4 liquid units**.
+The puzzle engine manages the rules and state of the game independently of the visual interface.
 
-### Game Rules
+### Puzzle Rules
 
-<p align="left">
-Select a bottle containing liquid to move.<br/>
-Select another bottle as the destination.<br/>
-The destination bottle must have available space.<br/>
-The destination must be empty or contain the same top color.<br/>
-Only matching consecutive top-color units can be transferred.<br/>
-The puzzle is completed when all non-empty bottles contain a single color.
-</p>
+Each bottle has a maximum capacity of **four liquid units**.
+
+A valid pour requires:
+
+1. The source bottle must contain liquid.
+2. The destination bottle must have available space.
+3. The destination must be empty or have the same color at the top.
+4. Only the available matching top-color units are transferred.
+5. The game checks whether the puzzle is complete after each valid move.
 
 ### Core Logic
-
-<p align="left">
-Move validation<br/>
-Liquid transfer management<br/>
-Bottle capacity validation<br/>
-Consecutive color detection<br/>
-Completed bottle detection<br/>
-Puzzle completion verification<br/>
-Hint generation
-</p>
+- Move validation.
+- Liquid transfer calculations.
+- Bottle capacity management.
+- Consecutive-color detection.
+- Completed-bottle detection.
+- Puzzle completion detection.
+- Hint generation.
 
 ---
 
 ## 🖥️ Game Screens
 
+The application includes multiple screens designed for different gameplay activities:
+
 | Screen | Description |
-|:---|:---|
-| Home | Main menu and game navigation |
-| Instructions | Game rules and instructions |
-| Level Selection | Choose difficulty and levels |
-| Gameplay | Main color-sorting puzzle |
-| Level Complete | Completion results and rewards |
-| Daily Rewards | Claim daily rewards |
-| Daily Challenges | Complete daily challenges |
-| Bottle Shop | Unlock bottle customization |
-| Tube Shop | Unlock tube customization |
-| Player Profile | View player statistics |
-| Settings | Manage game preferences |
+|---|---|
+| 🏠 Home | Main menu and game navigation |
+| 📘 Instructions | Learn the puzzle rules |
+| 🎯 Level Selection | Choose available levels |
+| 🧪 Gameplay | Sort colored liquids |
+| 🏆 Level Complete | View results and rewards |
+| 🎁 Daily Rewards | Claim daily bonuses |
+| 🎯 Daily Challenges | Complete daily objectives |
+| 🛍️ Bottle Shop | Customize bottles |
+| 🎨 Tube Shop | Unlock tube styles |
+| 👤 Player Profile | View gameplay statistics |
+| ⚙️ Settings | Configure game preferences |
 
 ---
 
 ## 📱 Responsive Design
 
-<p align="left">
-Responsive layouts for different screen sizes<br/>
-Mobile-friendly gameplay controls<br/>
-Optimized desktop and tablet experience<br/>
-Consistent interface across supported devices
-</p>
+The game is designed around a mobile-game experience while also supporting desktop browsers.
 
----
-
-## 🛠️ Tech Stack
-
-<div align="left">
-
-<img src="https://img.shields.io/badge/React.js-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-<img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
-<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-
-</div>
+The gameplay layout adapts to different screen sizes and puzzle configurations by adjusting bottle dimensions, row arrangements, spacing, and board dimensions.
 
 ---
 
 ## 🚀 Run Locally
 
-### 1. Clone the Repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/nagarjuna1245/Water-sort-ReactJs-.git
 ```
 
-### 2. Navigate to the Project Folder
+**2. Navigate to the project directory**
 
 ```bash
 cd Water-sort-ReactJs-
 ```
 
-### 3. Install Dependencies
+**3. Install dependencies**
 
 ```bash
 npm install
 ```
 
-### 4. Start the Development Server
+**4. Start the development server**
 
 ```bash
 npm run dev
@@ -226,49 +204,13 @@ Open the local URL displayed in your terminal to play the game.
 
 ## 🔮 Future Improvements
 
-<p align="left">
-Cloud-based player accounts and progress synchronization<br/>
-Global leaderboards<br/>
-Multiplayer gameplay<br/>
-Additional difficulty levels and themes<br/>
-More achievements and reward systems<br/>
-Advanced puzzle generation algorithms<br/>
-Mobile application support<br/>
-Push notifications and gameplay analytics
-</p>
+- Cloud-based player accounts and save synchronization.
+- Global leaderboards.
+- Multiplayer puzzle challenges.
+- Additional difficulty modes and themes.
+- Expanded achievements and rewards.
+- Enhanced puzzle-generation algorithms.
+- Mobile application deployment.
+- Push notifications and gameplay analytics.
 
 ---
-
-## 🎮 Live Demo
-
-<div align="center">
-
-<a href="https://water-sort-reactjs-main.vercel.app/">
-  <img src="https://img.shields.io/badge/PLAY_NOW-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" />
-</a>
-
-</div>
-
----
-
-## 👨‍💻 Developer
-
-<div align="center">
-
-### Venkata Nagarjuna Kotha
-
-Full Stack Developer
-
-<a href="https://github.com/nagarjuna1245">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-</a>
-
-<a href="https://www.linkedin.com/in/nagarjuna-kotha/">
-  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-</a>
-
-<a href="mailto:nagarjunakotha378@gmail.com">
-  <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
-</a>
-
-</div>
