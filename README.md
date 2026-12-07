@@ -22,11 +22,11 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 ## 📸 Game Screenshots
 
 <p align="center">
-  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110613.png" width="180" alt="Home Screen" />
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110613.png" width="180" alt="Home Screen">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110625.png" width="180" alt="Level Selection" />
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110625.png" width="180" alt="Level Selection">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110720.png" width="180" alt="Gameplay" />
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110720.png" width="180" alt="Gameplay">
 </p>
 
 <p align="center">
@@ -40,11 +40,11 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 <br/>
 
 <p align="center">
-  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110845.png" width="180" alt="Settings" />
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110845.png" width="180" alt="Settings">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./player-profile.png" width="180" alt="Player Profile" />
+  <img src="./player-profile.png" width="180" alt="Player Profile">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110745.png" width="180" alt="Shop" />
+  <img src="./src/assets/Screenshots/Screenshot%202026-11-17%20110745.png" width="180" alt="Shop">
 </p>
 
 <p align="center">
@@ -61,67 +61,72 @@ The game combines engaging puzzle mechanics, animated interactions, dynamic leve
 
 ### 🧪 Interactive Gameplay
 
-- Classic color-sorting puzzle mechanics.
-- Animated liquid pouring and bottle tilting.
-- Automatic move validation.
-- Dynamic liquid transfer.
-- Undo and restart functionality.
-- Hint system and additional tube options.
-- Move counter and best-move tracking.
-- Automatic puzzle completion detection.
+<p align="center">
+Classic color-sorting puzzle mechanics.<br/>
+Animated liquid pouring and bottle tilting.<br/>
+Automatic move validation.<br/>
+Dynamic liquid transfer.<br/>
+Undo and restart functionality.<br/>
+Hint system and additional tube options.<br/>
+Move counter and best-move tracking.<br/>
+Automatic puzzle completion detection.
+</p>
 
 ### 🎯 Levels & Progression
 
-- Normal and Hard difficulty modes.
-- Dynamic puzzle generation.
-- Progressive level unlocking.
-- Increasing puzzle complexity.
-- Level completion tracking.
-- Star ratings and gameplay rewards.
+<p align="center">
+Normal and Hard difficulty modes.<br/>
+Dynamic puzzle generation.<br/>
+Progressive level unlocking.<br/>
+Increasing puzzle complexity.<br/>
+Level completion tracking.<br/>
+Star ratings and gameplay rewards.
+</p>
 
 ### 🏆 Player Achievements
 
-- Player statistics and win tracking.
-- Achievement progression.
-- Hint and undo usage statistics.
-- Best-move records.
-- Daily streak tracking.
-- Coin collection and rewards.
+<p align="center">
+Player statistics and win tracking.<br/>
+Achievement progression.<br/>
+Hint and undo usage statistics.<br/>
+Best-move records.<br/>
+Daily streak tracking.<br/>
+Coin collection and rewards.
+</p>
 
 ### 🎁 Daily Rewards & Challenges
 
-- Daily challenge system.
-- Daily reward claiming.
-- Progress tracking.
-- Streak-based rewards.
-- Date-based challenge resets.
+<p align="center">
+Daily challenge system.<br/>
+Daily reward claiming.<br/>
+Progress tracking.<br/>
+Streak-based rewards.<br/>
+Date-based challenge resets.
+</p>
 
 ### 🎨 Customization
 
-- Selectable game themes.
-- Customizable bottles and tubes.
-- Unlockable items.
-- In-game coin system.
-- Personalized gameplay appearance.
+<p align="center">
+Selectable game themes.<br/>
+Customizable bottles and tubes.<br/>
+Unlockable items.<br/>
+In-game coin system.<br/>
+Personalized gameplay appearance.
+</p>
 
 ### 🔊 Audio & Interaction
 
-- Pouring and dropping sound effects.
-- Victory and tap sounds.
-- Background music.
-- Sound and music controls.
-- Optional vibration or haptic feedback where supported.
+<p align="center">
+Pouring and dropping sound effects.<br/>
+Victory and tap sounds.<br/>
+Background music.<br/>
+Sound and music controls.<br/>
+Optional vibration or haptic feedback where supported.
+</p>
 
 ### 💾 Persistent Progress
 
-Player progress is saved using browser `localStorage`, including:
-
-- Coins and unlocked levels.
-- Completed levels and achievements.
-- Selected themes.
-- Gameplay statistics.
-- Daily rewards.
-- Audio preferences.
+Player progress is saved using browser `localStorage`, including coins, unlocked levels, completed levels, achievements, selected themes, gameplay statistics, daily rewards, and audio preferences.
 
 ---
 
@@ -133,23 +138,25 @@ The puzzle engine manages the rules and state of the game independently of the v
 
 Each bottle has a maximum capacity of **four liquid units**.
 
-A valid pour requires:
-
-1. The source bottle must contain liquid.
-2. The destination bottle must have available space.
-3. The destination must be empty or have the same color at the top.
-4. Only the available matching top-color units are transferred.
-5. The game checks whether the puzzle is complete after each valid move.
+<p align="center">
+The source bottle must contain liquid.<br/>
+The destination bottle must have available space.<br/>
+The destination must be empty or have the same color at the top.<br/>
+Only the available matching top-color units are transferred.<br/>
+The game checks whether the puzzle is complete after each valid move.
+</p>
 
 ### Core Logic
 
-- Move validation.
-- Liquid transfer calculations.
-- Bottle capacity management.
-- Consecutive-color detection.
-- Completed-bottle detection.
-- Puzzle completion detection.
-- Hint generation.
+<p align="center">
+Move validation.<br/>
+Liquid transfer calculations.<br/>
+Bottle capacity management.<br/>
+Consecutive-color detection.<br/>
+Completed-bottle detection.<br/>
+Puzzle completion detection.<br/>
+Hint generation.
+</p>
 
 ---
 
@@ -226,20 +233,20 @@ Open the local URL displayed in your terminal to play the game.
 
 ## 🔮 Future Improvements
 
-- Cloud-based player accounts and save synchronization.
-- Global leaderboards.
-- Multiplayer puzzle challenges.
-- Additional difficulty modes and themes.
-- Expanded achievements and rewards.
-- Enhanced puzzle-generation algorithms.
-- Mobile application deployment.
-- Push notifications and gameplay analytics.
+<p align="center">
+Cloud-based player accounts and save synchronization.<br/>
+Global leaderboards.<br/>
+Multiplayer puzzle challenges.<br/>
+Additional difficulty modes and themes.<br/>
+Expanded achievements and rewards.<br/>
+Enhanced puzzle-generation algorithms.<br/>
+Mobile application deployment.<br/>
+Push notifications and gameplay analytics.
+</p>
 
 ---
 
 ## 🌐 Live Demo
-
-<div align="center">
 
 ### Ready to Challenge Your Brain? 🧠
 
@@ -247,13 +254,9 @@ Open the local URL displayed in your terminal to play the game.
   <img src="https://img.shields.io/badge/🎮_PLAY_NOW-Water_Sort_Puzzle-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" alt="Play Water Sort Puzzle" />
 </a>
 
-</div>
-
 ---
 
 ## 👨‍💻 Developer
-
-<div align="center">
 
 ### Venkata Nagarjuna Kotha
 
@@ -276,7 +279,5 @@ Full Stack Developer | React JS | JavaScript
 ⭐ If you like this project, consider giving it a star!
 
 **Built with ❤️ using React JS**
-
-</div>
 
 </div>
