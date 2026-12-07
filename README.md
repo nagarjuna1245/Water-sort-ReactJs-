@@ -6,14 +6,9 @@
 
 An interactive color-sorting puzzle game featuring animated liquid pouring, progressive levels, daily rewards, achievements, and customizable gameplay.
 
-<br>
-
-🚀 **[Play Water Sort Puzzle – Live Demo](https://water-sort-reactjs-main.vercel.app/)**
-<a href="https://github.com/nagarjuna1245/Water-sort-ReactJs-">
-  <img src="https://img.shields.io/badge/VIEW_PROJECT-GitHub-24292F?style=for-the-badge&logo=github" alt="GitHub Repository">
+<a href="https://water-sort-reactjs-main.vercel.app/">
+  <img src="https://img.shields.io/badge/🎮_Play_Game-Live_Demo-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" />
 </a>
-
-</div>
 
 ---
 
